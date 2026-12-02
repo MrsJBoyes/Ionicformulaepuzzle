@@ -2,116 +2,196 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ionic Formulae Jigsaw</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --bg:#f3f6f8; --panel:#ffffff; --ink:#15232d; --muted:#52646f; --line:#c9d4da;
-  --accent:#1d5f8a; --accent-ink:#ffffff;
-  --pos:#4f7fd6; --pos-bg:#dbe6fa;
-  --neg:#e0782f; --neg-bg:#fde5d2;
-  --hi:#c2185b;
-  --good:#1e8a4c; --good-bg:#ddf3e5; --bad:#b3261e; --bad-bg:#fbe1de;
-  --body:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;
+  --sky1:#6d28d9; --sky2:#a21caf; --sky3:#f43f5e;
+  --card:#ffffff; --ink:#1e1537; --muted:#5d5478; --line:#e4dcf5; --soft:#f5f0ff;
+  --brand:#7c3aed; --brand-dk:#5b21b6; --brand-ink:#ffffff;
+  --pos:#2563eb; --pos-dk:#1e3a8a; --pos-a:#60a5fa; --pos-b:#2563eb; --pos-soft:#e0ecff; --pos-text:#ffffff;
+  --neg:#ea580c; --neg-dk:#9a3412; --neg-a:#fdba74; --neg-b:#fb923c; --neg-soft:#ffeddc; --neg-text:#2b1200;
+  --yel:#ffd43b; --yel-dk:#d9a400;
+  --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2; --info:#7c3aed; --info-soft:#f1eaff;
+  --font:"Fredoka","Comic Sans MS","Chalkboard SE",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f171c; --panel:#18232a; --ink:#e7eef2; --muted:#9fb1bc; --line:#33444f;
-  --accent:#6fb3e0; --accent-ink:#0b1318;
-  --pos:#86a9ef; --pos-bg:#22324f;
-  --neg:#f29a5b; --neg-bg:#47301f;
-  --hi:#f06292;
-  --good:#5fd08e; --good-bg:#183a27; --bad:#ff8a80; --bad-bg:#45201d;
+  --sky1:#2e1065; --sky2:#4a044e; --sky3:#7f1d1d;
+  --card:#1d1733; --ink:#f3efff; --muted:#b8afd6; --line:#3a3160; --soft:#2a2347;
+  --brand:#a78bfa; --brand-dk:#6d28d9; --brand-ink:#1a1033;
+  --pos-soft:#1c2a4d; --neg-soft:#3d2414;
+  --good:#4ade80; --good-soft:#163522; --bad:#f87171; --bad-soft:#4a1d1d; --info:#c4b5fd; --info-soft:#2e2554;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f171c; --panel:#18232a; --ink:#e7eef2; --muted:#9fb1bc; --line:#33444f;
-  --accent:#6fb3e0; --accent-ink:#0b1318;
-  --pos:#86a9ef; --pos-bg:#22324f;
-  --neg:#f29a5b; --neg-bg:#47301f;
-  --hi:#f06292;
-  --good:#5fd08e; --good-bg:#183a27; --bad:#ff8a80; --bad-bg:#45201d;
+  --sky1:#2e1065; --sky2:#4a044e; --sky3:#7f1d1d;
+  --card:#1d1733; --ink:#f3efff; --muted:#b8afd6; --line:#3a3160; --soft:#2a2347;
+  --brand:#a78bfa; --brand-dk:#6d28d9; --brand-ink:#1a1033;
+  --pos-soft:#1c2a4d; --neg-soft:#3d2414;
+  --good:#4ade80; --good-soft:#163522; --bad:#f87171; --bad-soft:#4a1d1d; --info:#c4b5fd; --info-soft:#2e2554;
   color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);margin:0;font-size:17px;line-height:1.55}
-.wrap{max-width:860px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:22px}
-h1,h2,h3{font-family:var(--body);text-wrap:balance;margin:0;line-height:1.15}
-h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:700}
-h2{font-size:1.45rem;font-weight:700}
-h3{font-size:1.1rem;font-weight:700}
+html{background:var(--sky1)}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font);font-size:18px;line-height:1.5;color:var(--ink);
+  background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.18) 0 90px,transparent 91px),
+             radial-gradient(circle at 92% 30%,rgba(255,255,255,.12) 0 140px,transparent 141px),
+             radial-gradient(circle at 30% 95%,rgba(255,255,255,.10) 0 120px,transparent 121px),
+             linear-gradient(135deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%);
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700;text-wrap:balance}
 p{margin:0}
 sub,sup{font-size:.68em;line-height:0}
-.lede{color:var(--muted);max-width:62ch}
-.panel{background:var(--panel);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:16px}
-.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
-.method li{counter-increment:s;background:var(--bg);padding:12px 12px 12px 44px;position:relative;font-size:.92rem}
-.method li::before{content:counter(s);position:absolute;left:12px;top:11px;width:24px;height:24px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.85rem;display:grid;place-items:center}
-.btn{font:inherit;font-weight:700;padding:10px 18px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--accent)}
-.btn.step{background:#ffd43b;border-color:#e0b000;color:#1a1a1a}
-.btn.step:hover{background:#ffe066}
-.btn:focus-visible,.sp:focus-visible,.placed:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.score{font-variant-numeric:tabular-nums;font-weight:700;background:var(--bg);padding:4px 12px}
-.progress{height:8px;background:var(--bg);overflow:hidden}
-.progress div{height:100%;background:var(--accent);transition:width .3s}
-.prompt{font-size:1.15rem}
-.target{font-size:2rem;font-weight:700;line-height:1.3}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
-/* jigsaw pieces */
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:clamp(2rem,4.6vw,3.1rem);color:#fff;letter-spacing:.5px;text-shadow:0 4px 0 rgba(0,0,0,.22)}
+h1 .j{color:var(--yel);display:inline-block;transform:rotate(-3deg)}
+.mute{width:54px;height:54px;flex:none;border-radius:50%;border:none;background:rgba(255,255,255,.95);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2);display:grid;place-items:center;color:#1e1537}
+.mute:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+
+/* cards */
+.card{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:16px;min-width:0}
+.cols{display:grid;gap:18px}
+@media (min-width:900px){.cols{grid-template-columns:minmax(320px,.9fr) 1.1fr;align-items:start}}
+
+/* buttons */
+.btn{font:inherit;font-weight:600;font-size:1.1rem;padding:12px 24px;border:none;border-radius:16px;background:var(--brand);color:var(--brand-ink);cursor:pointer;box-shadow:0 5px 0 var(--brand-dk);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--brand-dk)}
+.btn.step{background:var(--yel);color:#1a1300;box-shadow:0 5px 0 var(--yel-dk)}
+.btn.step:active{box-shadow:0 1px 0 var(--yel-dk)}
+.btn.big{font-size:1.35rem;padding:16px 34px;border-radius:20px}
+.btn.plain{background:var(--soft);color:var(--brand);box-shadow:0 5px 0 var(--line)}
+.btn.plain:active{box-shadow:0 1px 0 var(--line)}
+.btn:focus-visible,.sp:focus-visible,.placed:focus-visible,input:focus-visible,.mute:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* start screen */
+.lede{font-size:1.15rem;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:12px 14px}
+.steps li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--c,var(--brand))}
+.steps li:nth-child(1){--c:#2563eb}.steps li:nth-child(2){--c:#ea580c}.steps li:nth-child(3){--c:#16a34a}.steps li:nth-child(4){--c:#db2777}
+.pos-t{color:var(--pos);font-weight:700}.neg-t{color:var(--neg);font-weight:700}
+
+/* round header */
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qnum{font-weight:700;font-size:1.05rem;color:var(--muted)}
+.star{font-weight:700;background:var(--yel);color:#1a1300;border-radius:999px;padding:4px 14px;font-variant-numeric:tabular-nums;box-shadow:0 3px 0 var(--yel-dk)}
+.star.bump{animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.3) rotate(-6deg)}}
+.progress{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+.progress div{height:100%;border-radius:999px;background:linear-gradient(90deg,#22c55e,#eab308,#f97316,#ec4899);transition:width .4s}
+.prompt{font-size:1.1rem;color:var(--muted)}
+.target{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:700;line-height:1.15;background:linear-gradient(90deg,var(--pos),#9333ea,var(--neg));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .target{background:linear-gradient(90deg,#93c5fd,#d8b4fe,#fdba74);-webkit-background-clip:text;background-clip:text}}
+
+/* trays */
+.tray-box{border-radius:20px;padding:12px 14px 10px}
+.tray-box.p{background:var(--pos-soft)} .tray-box.n{background:var(--neg-soft)}
+.tray-label{font-weight:700;font-size:1rem;margin-bottom:6px}
+.tray-box.p .tray-label{color:var(--pos)} .tray-box.n .tray-label{color:var(--neg)}
+.tray{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-start}
+.sp{font:inherit;color:var(--ink);background:none;border:none;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:14px;transition:transform .12s}
+.sp:hover{transform:translateY(-3px)}
+.sp:active{transform:scale(.96)}
+.sp .nm{font-size:.95rem;font-weight:600}
+.trays{display:flex;flex-direction:column;gap:12px}
+
+/* pieces */
 .piece{position:relative;flex:none}
-.piece svg{position:absolute;left:0;top:0;overflow:visible}
-.piece path{stroke-width:2.5;stroke-linejoin:round}
-.piece.pos path{fill:var(--pos-bg);stroke:var(--pos)}
-.piece.neg path{fill:var(--neg-bg);stroke:var(--neg)}
-.piece .lab sub,.piece .lab sup{font-size:.75em}
-.piece .lab{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;font-weight:700;line-height:1;white-space:nowrap;pointer-events:none}
-.tray{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-start}
-.tray-label{font-size:.85rem;color:var(--muted);font-weight:700;margin-bottom:4px}
-.sp{font:inherit;color:var(--ink);background:none;border:none;padding:4px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.sp .nm{font-size:.85rem;font-weight:700}
-.sp:hover .piece path{stroke-width:3.5}
-.trays{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.board-wrap{background:var(--bg);padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;border:3px dashed var(--line);transition:border-color .2s,background .2s}
-.board-wrap.over{border-color:var(--accent)}
-.board-wrap.done{border-style:solid;border-color:var(--good);background:var(--good-bg)}
+.piece svg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
+.piece path{stroke-width:3;stroke-linejoin:round}
+.piece.pos path{fill:url(#gpos);stroke:var(--pos-dk)}
+.piece.neg path{fill:url(#gneg);stroke:var(--neg-dk)}
+.piece .lab{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;font-weight:500;line-height:1;white-space:nowrap;pointer-events:none}
+.piece.pos .lab{color:var(--pos-text);text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.piece.neg .lab{color:var(--neg-text)}
+.piece .lab>span{line-height:1}
+.piece .lab sub,.piece .lab sup{font-size:.68em}
+/* charge stacked directly above the subscript, as in CO3 2- */
+.ss{display:inline-flex;flex-direction:column;vertical-align:.7em;font-size:.7em;line-height:1.2;text-align:left;margin-left:.04em}
+.ss sup,.ss sub{font-size:1em;line-height:1.2;vertical-align:baseline;position:static}
+
+/* board */
+.board-wrap{border-radius:22px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;border:4px dashed #c4b5fd;transition:border-color .2s,background-color .2s,box-shadow .3s;
+  background-color:var(--soft);background-image:linear-gradient(rgba(124,58,237,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.08) 1px,transparent 1px);background-size:24px 24px}
+.board-wrap.over{border-color:var(--brand);border-style:solid;box-shadow:0 0 0 6px rgba(124,58,237,.2)}
+.board-wrap.done{border-style:solid;border-color:var(--good);background-color:var(--good-soft);box-shadow:0 0 0 6px rgba(34,197,94,.25)}
 .board{position:relative}
-.board .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.95rem;padding:0 10px}
-.placed{position:absolute;font:inherit;color:var(--ink);background:none;border:none;padding:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.placed.new{animation:pop .3s ease}
+.board.win{animation:win .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes win{0%{transform:scale(1)}35%{transform:scale(1.08) rotate(-2deg)}70%{transform:scale(.98) rotate(1deg)}100%{transform:none}}
+.board .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:1.1rem;font-weight:500;padding:0 10px}
+.placed{position:absolute;font:inherit;color:var(--ink);background:none;border:none;padding:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.placed.new{animation:snap .35s cubic-bezier(.3,1.7,.5,1)}
 .board-wrap.done .placed{cursor:default}
-@keyframes pop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
-.drag-ghost{position:fixed;z-index:50;pointer-events:none;opacity:.85;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
-.tally{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums}
-.tally .p{color:var(--pos)} .tally .n{color:var(--neg)}
-.msg{padding:12px 16px;min-height:1em}
+@keyframes snap{from{opacity:0;transform:translateY(-22px) scale(1.12)}to{opacity:1;transform:none}}
+.drag-ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;opacity:.92;transform-origin:center;will-change:transform}
+.drag-ghost .piece{transform:scale(1.08) rotate(-3deg);filter:drop-shadow(0 14px 14px rgba(0,0,0,.3))}
+.tally{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-weight:600;font-variant-numeric:tabular-nums}
+.tally span{border-radius:999px;padding:3px 14px;background:var(--card)}
+.tally .p{color:var(--pos)} .tally .n{color:var(--neg)} .tally .z{color:var(--ink)}
+.tally .z.ok{background:var(--good);color:#fff}
+
+/* messages and answers */
+.msg{padding:12px 16px;border-radius:16px;display:flex;gap:10px;align-items:flex-start;font-weight:500}
 .msg:empty{display:none}
-.msg.good{background:var(--good-bg);border-left:6px solid var(--good)}
-.msg.bad{background:var(--bad-bg);border-left:6px solid var(--bad)}
-.msg.info{background:var(--bg);border-left:6px solid var(--accent)}
+.msg::before{flex:none;font-size:1.2rem;line-height:1.3}
+.msg.good{background:var(--good-soft)} .msg.good::before{content:"🎉"}
+.msg.bad{background:var(--bad-soft)} .msg.bad::before{content:"🤔"}
+.msg.info{background:var(--info-soft)} .msg.info::before{content:"💡"}
+.msg.plain::before{content:none}
+.ansbox{background:var(--soft);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.hint{font-size:.95rem;color:var(--muted)}
 .answer-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.answer-row input{font:inherit;font-size:1.3rem;font-weight:700;padding:8px 12px;border:3px solid var(--line);background:var(--panel);color:var(--ink);min-width:0;flex:1 1 220px;max-width:340px}
-.preview{font-size:1.6rem;font-weight:700;min-height:1.6em;line-height:1.5}
-.formula{font-size:2rem;font-weight:700;border:3px solid var(--hi);padding:2px 16px;align-self:flex-start;line-height:1.5}
-.big-score{font-weight:700;font-size:3.4rem;line-height:1}
-.table-wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.95rem}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.answer-row input{font:inherit;font-size:1.4rem;font-weight:600;padding:10px 16px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);min-width:0;flex:1 1 220px;max-width:380px}
+.answer-row input:focus{border-color:var(--brand);outline:none}
+.preview{font-size:1.7rem;font-weight:600;min-height:1.5em;line-height:1.5}
+.preview:empty{display:none}
+.result{border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.result.good{background:var(--good-soft)} .result.ok{background:var(--info-soft)} .result.bad{background:var(--bad-soft)}
+.result b{font-size:1.2rem}
+.formula{font-size:2.2rem;font-weight:700;background:var(--card);border-radius:16px;padding:4px 20px;align-self:flex-start;line-height:1.5;box-shadow:0 4px 0 var(--line)}
+
+/* end screen */
+.endtop{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.medal{width:150px;height:150px;flex:none;border-radius:50%;display:grid;place-items:center;text-align:center;background:conic-gradient(#facc15,#fb923c,#ec4899,#8b5cf6,#3b82f6,#22c55e,#facc15);padding:10px;animation:spin 8s linear infinite}
+.medal div{width:100%;height:100%;border-radius:50%;background:var(--card);display:grid;place-items:center;animation:spin 8s linear infinite reverse}
+.medal b{font-size:2.9rem;line-height:1}
+.medal small{display:block;font-size:.9rem;color:var(--muted)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stars{font-size:2.2rem;letter-spacing:4px}
+.stars .off{opacity:.25;filter:grayscale(1)}
+.table-wrap{overflow-x:auto;border-radius:16px;border:2px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(odd){background:var(--soft)}
+th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--card)}
 .tick{color:var(--good);font-weight:700}.cross{color:var(--bad);font-weight:700}
-@media (max-width:560px){.trays{grid-template-columns:1fr}}
-@media (max-width:480px){.panel{padding:16px}.target{font-size:1.6rem}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (max-width:520px){.card{padding:16px;border-radius:20px}.formula{font-size:1.8rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gpos" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+    <linearGradient id="gneg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fed7aa"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+  </defs>
+</svg>
 <div class="wrap">
-  <header>
-    <h1>Ionic formulae jigsaw</h1>
-    <p class="lede">Fit the ion pieces together to make a complete rectangle. Every bump and every dent is one charge. When each bump fits a dent, the charges add up to zero and you have the formula.</p>
+  <header class="top">
+    <h1>Ionic formulae <span class="j">jigsaw</span></h1>
+    <button class="mute" id="mute" aria-label="Sound on" title="Sound on or off">🔊</button>
   </header>
-  <section class="panel" id="view" aria-live="polite"></section>
+  <main id="view" aria-live="polite"></main>
 </div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
 /* ---------- ions ---------- */
@@ -146,7 +226,6 @@ const ANS  = ["F","Cl","Br","I","O","S","N","OH","NO3","SO4","CO3"];
 const SKIP = new Set(["NH4-O","NH4-S","NH4-N","NH4-OH","Al-CO3","Fe3-CO3","Fe3-S","Fe3-I","Cu2-I","Fe2-N","Fe3-N","Cu2-N"]);
 const BANK = [];
 for (const c of CATS) for (const a of ANS) if (!SKIP.has(c + "-" + a)) BANK.push([c, a]);
-
 // Ions that are easy to mix up, used as the wrong pieces in the tray.
 const MIX = {
   Fe2:["Fe3"], Fe3:["Fe2"], Cu2:["Zn","Fe2"], Zn:["Cu2"], Na:["K","NH4"], K:["Na"], Li:["Na"], Mg:["Ca","Zn"], Ca:["Mg","K"], Al:["Fe3","Mg"], NH4:["Na"],
@@ -155,7 +234,11 @@ const MIX = {
 
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
 const chg = c => (Math.abs(c) > 1 ? Math.abs(c) : "") + (c > 0 ? "+" : "−");
-const ionHTML = i => `${i.h}<sup>${chg(i.c)}</sup>`;
+// When an ion ends in a subscript (NO3, SO4, CO3, NH4), the charge sits directly above it.
+const ionHTML = i => {
+  const m = i.h.match(/^(.*)<sub>(\d+)<\/sub>$/);
+  return m ? `${m[1]}<span class="ss"><sup>${chg(i.c)}</sup><sub>${m[2]}</sub></span>` : `${i.h}<sup>${chg(i.c)}</sup>`;
+};
 const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
 const cap = s => s[0].toUpperCase() + s.slice(1);
 function counts(cat, an) { const a = cat.c, b = -an.c, l = a * b / gcd(a, b); return [l / a, l / b]; }
@@ -166,67 +249,178 @@ const formulaH = (c, a) => { const [x, y] = counts(c, a); return partH(c, x) + p
 const cname = (c, a) => `${c.name} ${a.name}`;
 const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-// Turn typed digits into subscripts for the live preview.
 const prettyTyped = s => s.replace(/[<>&]/g, "").replace(/(\d+)/g, "<sub>$1</sub>");
+
+/* ---------- sound (made in the browser, no files needed) ---------- */
+let actx = null, master = null, muted = false;
+try { muted = localStorage.getItem("ijMuted") === "1"; } catch (_) {}
+function audio() {
+  if (!actx) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    actx = new C();
+    const comp = actx.createDynamicsCompressor();
+    master = actx.createGain(); master.gain.value = .55;
+    master.connect(comp); comp.connect(actx.destination);
+  }
+  if (actx.state === "suspended") actx.resume();
+  return actx;
+}
+// iPads only allow sound after a tap, so wake the audio on the first touch.
+function unlock() {
+  const a = audio(); if (!a) return;
+  const b = a.createBuffer(1, 1, 22050), s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(0);
+  window.removeEventListener("pointerdown", unlock); window.removeEventListener("touchend", unlock);
+}
+window.addEventListener("pointerdown", unlock); window.addEventListener("touchend", unlock);
+let noiseBuf = null;
+function noise() {
+  if (!noiseBuf) { noiseBuf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = actx.createBufferSource(); s.buffer = noiseBuf; return s;
+}
+const NOTE = n => { const m = { C:0, D:2, E:4, F:5, G:7, A:9, B:11 }; const o = +n.slice(-1); return 440 * Math.pow(2, (m[n[0]] + (n[1] === "#" ? 1 : 0) + (o - 4) * 12 - 9) / 12); };
+function brass(t, f, dur, vol) {
+  const g = actx.createGain(), lp = actx.createBiquadFilter();
+  lp.type = "lowpass"; lp.Q.value = 2;
+  lp.frequency.setValueAtTime(f * 1.5, t); lp.frequency.linearRampToValueAtTime(f * 6, t + .05); lp.frequency.exponentialRampToValueAtTime(f * 3, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .03); g.gain.setValueAtTime(vol * .8, t + Math.max(.05, dur - .06)); g.gain.linearRampToValueAtTime(0, t + dur + .05);
+  lp.connect(g); g.connect(master);
+  for (const det of [-6, 7]) { const o = actx.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; o.detune.value = det; o.connect(lp); o.start(t); o.stop(t + dur + .08); }
+}
+function glock(t, f, vol) {
+  const o = actx.createOscillator(), g = actx.createGain(); o.type = "sine"; o.frequency.value = f * 2;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .5);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + .55);
+}
+function snare(t, vol) {
+  const s = noise(), hp = actx.createBiquadFilter(), g = actx.createGain();
+  hp.type = "highpass"; hp.frequency.value = 1800;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .14);
+  s.connect(hp); hp.connect(g); g.connect(master); s.start(t); s.stop(t + .16);
+}
+function kick(t, vol) {
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + .18);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .3);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + .32);
+}
+function crash(t, vol) {
+  const s = noise(), hp = actx.createBiquadFilter(), g = actx.createGain();
+  hp.type = "highpass"; hp.frequency.value = 5000;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.6);
+  s.connect(hp); hp.connect(g); g.connect(master); s.start(t); s.stop(t + 1.7);
+}
+// A short marching-band fanfare: brass tune, glockenspiel sparkle, snare, bass drum and a cymbal crash.
+function parade(long) {
+  if (muted || !audio()) return;
+  const t0 = actx.currentTime + .05, q = long ? .3 : .19;
+  const tune = long
+    ? [["C5",1],["E5",.5],["G5",.5],["C6",1],["G5",1], ["A5",1],["F5",.5],["A5",.5],["G5",2], ["E5",1],["G5",.5],["E5",.5],["D5",1],["G4",1], ["C5",.5],["E5",.5],["G5",1],["C6",2]]
+    : [["G4",.5],["C5",.5],["E5",.5],["G5",1],["E5",.5],["C6",2]];
+  let t = t0;
+  for (const [n, len] of tune) { brass(t, NOTE(n), len * q * .92, .16); glock(t, NOTE(n), .08); t += len * q; }
+  const end = t, chord = ["C4","E4","G4"];
+  chord.forEach(n => brass(end - (long ? 2 : 2) * q, NOTE(n), 2 * q, .08));
+  // drums under the whole tune
+  for (let b = 0, tt = t0; tt < end; b++, tt += q / 2) {
+    snare(tt, b % 2 === 0 ? .35 : .15);
+    if (b % 4 === 0) kick(tt, .7);
+  }
+  // a drum roll into the last note, then the crash
+  for (let k = 0; k < 8; k++) snare(end - 2 * q - .2 + k * .025, .12 + k * .02);
+  crash(end - 2 * q, .35); kick(end - 2 * q, .9);
+}
+function blip(kind) {
+  if (muted || !audio()) return;
+  const t = actx.currentTime + .01, o = actx.createOscillator(), g = actx.createGain();
+  if (kind === "snap") { o.type = "triangle"; o.frequency.setValueAtTime(660, t); o.frequency.exponentialRampToValueAtTime(990, t + .06); g.gain.setValueAtTime(.25, t); }
+  else { o.type = "sine"; o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(150, t + .2); g.gain.setValueAtTime(.3, t); }
+  g.gain.exponentialRampToValueAtTime(.001, t + (kind === "snap" ? .12 : .25));
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + .3);
+}
+const muteBtn = document.getElementById("mute");
+function showMute() { muteBtn.textContent = muted ? "🔇" : "🔊"; muteBtn.setAttribute("aria-label", muted ? "Sound off" : "Sound on"); }
+muteBtn.onclick = () => { muted = !muted; try { localStorage.setItem("ijMuted", muted ? "1" : "0"); } catch (_) {} showMute(); if (!muted) blip("snap"); };
+showMute();
+
+/* ---------- confetti ---------- */
+const fx = document.getElementById("fx"), fxc = fx.getContext("2d");
+let bits = [], fxOn = false;
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(x, y, n, spread) {
+  if (reduced) return;
+  const cols = ["#facc15","#fb923c","#ec4899","#8b5cf6","#3b82f6","#22c55e","#ffffff"];
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + (Math.random() - .5) * spread, v = 6 + Math.random() * 9;
+    bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, w: 7 + Math.random() * 7, h: 4 + Math.random() * 5, c: pick(cols), life: 0 });
+  }
+  if (!fxOn) { fxOn = true; requestAnimationFrame(tick); }
+}
+function tick() {
+  const dpr = window.devicePixelRatio || 1;
+  if (fx.width !== innerWidth * dpr) { fx.width = innerWidth * dpr; fx.height = innerHeight * dpr; }
+  fxc.setTransform(dpr, 0, 0, dpr, 0, 0); fxc.clearRect(0, 0, innerWidth, innerHeight);
+  bits = bits.filter(b => b.life < 220 && b.y < innerHeight + 40);
+  for (const b of bits) {
+    b.life++; b.vy += .28; b.vx *= .99; b.vy *= .99; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+    fxc.save(); fxc.translate(b.x, b.y); fxc.rotate(b.r); fxc.fillStyle = b.c; fxc.fillRect(-b.w / 2, -b.h / 2, b.w, b.h * Math.abs(Math.cos(b.life / 6))); fxc.restore();
+  }
+  if (bits.length) requestAnimationFrame(tick); else { fxOn = false; fxc.clearRect(0, 0, innerWidth, innerHeight); }
+}
 
 /* ---------- piece drawing ---------- */
 const MAXU = 6;            // the longest a row can be, in charge units
-let U = 56;                // width of one charge unit in px
-const H = () => Math.round(U * 1.05);   // body height of a piece
-const D = () => Math.round(U * 0.28);   // depth of a bump / dent
-const R = () => U * 0.2;                // half-width of a bump / dent
-function piecePath(ion) {
-  const n = Math.abs(ion.c), w = n * U, h = H(), d = D(), r = R();
-  if (ion.c > 0) {           // positive: bumps stick out of the bottom edge
+let U = 60;                // width of one charge unit on the board, in px
+function dims(u) { return { h: Math.round(u * 1.05), d: Math.round(u * .28), r: u * .2 }; }
+function piecePath(ion, u) {
+  const n = Math.abs(ion.c), w = n * u, { h, d, r } = dims(u);
+  if (ion.c > 0) {           // positive: a bump for each + charge on the bottom edge
     let p = `M0,0 H${w} V${h}`;
-    for (let i = n - 1; i >= 0; i--) { const x = (i + .5) * U; p += ` L${x + r},${h} A${r},${d} 0 0 1 ${x - r},${h}`; }
+    for (let i = n - 1; i >= 0; i--) { const x = (i + .5) * u; p += ` L${x + r},${h} A${r},${d} 0 0 1 ${x - r},${h}`; }
     return p + " L0," + h + " Z";
   }
-  let p = "M0,0";            // negative: dents cut into the top edge
-  for (let i = 0; i < n; i++) { const x = (i + .5) * U; p += ` L${x - r},0 A${r},${d} 0 0 0 ${x + r},0`; }
+  let p = "M0,0";            // negative: a dent for each − charge in the top edge
+  for (let i = 0; i < n; i++) { const x = (i + .5) * u; p += ` L${x - r},0 A${r},${d} 0 0 0 ${x + r},0`; }
   return p + ` L${w},0 V${h} H0 Z`;
 }
-function pieceHTML(ion) {
-  const n = Math.abs(ion.c), w = n * U, h = H(), d = D(), pos = ion.c > 0;
-  const fs = Math.max(15, Math.min(22, U * 0.38));
+function pieceHTML(ion, u = U) {
+  const n = Math.abs(ion.c), w = n * u, { h, d } = dims(u), pos = ion.c > 0;
+  const fs = Math.max(15, Math.min(28, u * .38));
   return `<div class="piece ${pos ? "pos" : "neg"}" style="width:${w}px;height:${h + d}px">
-    <svg width="${w}" height="${h + d}" aria-hidden="true"><path d="${piecePath(ion)}"/></svg>
-    <div class="lab" style="top:${pos ? 0 : d * .7}px;height:${pos ? h : h - d * .7}px;font-size:${fs}px">${ionHTML(ion)}</div>
+    <svg width="${w}" height="${h + d}" aria-hidden="true"><path d="${piecePath(ion, u)}"/></svg>
+    <div class="lab" style="top:${pos ? 0 : d * .7}px;height:${pos ? h : h - d * .7}px;font-size:${fs}px"><span>${ionHTML(ion)}</span></div>
   </div>`;
 }
+const trayU = () => Math.min(U, 54);
 
 /* ---------- board ---------- */
-function boardSize() { return { w: MAXU * U, h: 2 * H() + 4 }; }
 function boardInner(cat, an, nc, na, lastAdded, ox) {
   let html = "";
-  const y1 = 0, y2 = H();
-  const len = Math.max(nc * cat.c, na * -an.c), x0 = ox === undefined ? (MAXU - len) / 2 * U : ox;
-  for (let k = 0; k < nc; k++) html += `<button class="placed${lastAdded === "c" && k === nc - 1 ? " new" : ""}" data-side="c" style="left:${x0 + k * cat.c * U}px;top:${y1}px" aria-label="Remove one ${cat.name} ion">${pieceHTML(cat)}</button>`;
-  // negative pieces drawn after positive ones so their shapes sit on top; bumps show through the dents
-  for (let k = 0; k < na; k++) html += `<button class="placed${lastAdded === "a" && k === na - 1 ? " new" : ""}" data-side="a" style="left:${x0 + k * -an.c * U}px;top:${y2}px" aria-label="Remove one ${an.name} ion">${pieceHTML(an)}</button>`;
+  const h = dims(U).h, len = Math.max(nc * cat.c, na * -an.c), x0 = ox === undefined ? (MAXU - len) / 2 * U : ox;
+  for (let k = 0; k < nc; k++) html += `<button class="placed${lastAdded === "c" && k === nc - 1 ? " new" : ""}" data-side="c" style="left:${x0 + k * cat.c * U}px;top:0" aria-label="Remove one ${cat.name} ion">${pieceHTML(cat)}</button>`;
+  // negative pieces are drawn last so the bumps above show through their dents
+  for (let k = 0; k < na; k++) html += `<button class="placed${lastAdded === "a" && k === na - 1 ? " new" : ""}" data-side="a" style="left:${x0 + k * -an.c * U}px;top:${h}px" aria-label="Remove one ${an.name} ion">${pieceHTML(an)}</button>`;
   return html;
 }
-function fitUnit(host) {
-  const avail = Math.max(260, (host ? host.clientWidth : 600) - 28);
-  U = Math.max(32, Math.min(62, Math.floor(avail / MAXU)));
+function fitUnit(host, max = 84) {
+  const avail = Math.max(260, (host ? host.clientWidth : 600) - 30);
+  U = Math.max(36, Math.min(max, Math.floor(avail / MAXU)));
 }
 
 /* ---------- game state ---------- */
 const view = document.getElementById("view");
 let set = [], qi = 0, score = 0, results = [], R0 = null;
-const PER_SET = 10;
-
+const PER_SET = 15;
 function newSet() {
-  // Draw 10 compounds, with no more than 3 that are a simple 1:1 so most need balancing.
+  // 15 compounds, with no more than 4 simple 1:1 ones so most need balancing.
   const out = []; let ones = 0;
   for (const [c, a] of shuffle(BANK)) {
     const one = ION[c].c === -ION[a].c;
-    if (one && ones >= 3) continue;
-    if (out.some(([oc, oa]) => oc === c && oa === a)) continue;
+    if (one && ones >= 4) continue;
     out.push([c, a]); if (one) ones++;
     if (out.length === PER_SET) break;
   }
-  const modes = shuffle(["formula","formula","formula","formula","formula","formula","name","name","name","name"]);
+  // "name" rounds ask for the name and then the formula; every round ends with the formula.
+  const modes = shuffle(Array.from({ length: PER_SET }, (_, i) => i < 9 ? "formula" : "name"));
   set = out.map(([c, a], i) => ({ cat: ION[c], an: ION[a], mode: modes[i] }));
   qi = 0; score = 0; results = [];
 }
@@ -234,132 +428,142 @@ function distractor(ion, pool) {
   const opts = (MIX[ion.k] || []).filter(k => pool.includes(k));
   return ION[opts.length ? pick(opts) : pick(pool.filter(k => k !== ion.k))];
 }
-
 function startRound() {
-  const q = set[qi];
-  const cats = [q.cat], ans = [q.an];
+  const q = set[qi], cats = [q.cat], ans = [q.an];
   if (q.mode === "formula") { cats.push(distractor(q.cat, CATS)); ans.push(distractor(q.an, ANS)); }
-  R0 = { ...q, nc: 0, na: 0, slips: 0, tries: 0, phase: "build", trayC: shuffle(cats), trayA: shuffle(ans), msg: "", msgKind: "" };
+  R0 = { ...q, nc: 0, na: 0, slips: 0, tries: 0, phase: "build", steps: q.mode === "name" ? ["name", "formula"] : ["formula"], si: 0, got: [], trayC: shuffle(cats), trayA: shuffle(ans) };
   renderRound();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 /* ---------- start screen ---------- */
 function renderStart() {
+  R0 = null;
   view.innerHTML = `
-    <h2>How it works</h2>
-    <ol class="method">
-      <li>Positive ions (blue) have a <b>bump</b> for each + charge. Negative ions (orange) have a <b>dent</b> for each − charge.</li>
-      <li>Drag pieces onto the board, or tap them. Positive ions go on the top row, negative ions on the bottom.</li>
-      <li>Keep adding pieces until every bump fits a dent and the shape is a complete rectangle.</li>
-      <li>Count the pieces to write the formula, or name the compound.</li>
-    </ol>
-    <p>Here is magnesium chloride. Mg<sup>2+</sup> has two bumps, but each Cl<sup>−</sup> has only one dent, so it takes two chloride pieces to fill the gap. The formula is <b>MgCl<sub>2</sub></b>.</p>
-    <div class="board-wrap done" id="demo-wrap"><div class="board" id="demo"></div></div>
-    <div class="controls"><button class="btn step" id="go">Start (${PER_SET} compounds)</button></div>`;
+    <div class="cols">
+      <section class="card">
+        <p class="lede">Fit the ion pieces together to make a complete rectangle. When every bump fits a dent, the charges add up to zero and you have the formula.</p>
+        <ol class="steps">
+          <li><span><span class="pos-t">Positive ions</span> have a <b>bump</b> for each + charge. <span class="neg-t">Negative ions</span> have a <b>dent</b> for each − charge.</span></li>
+          <li><span>Drag the pieces onto the board, or just tap them.</span></li>
+          <li><span>Keep adding pieces until there are no gaps and no bumps left over.</span></li>
+          <li><span>Count the pieces and type the formula. Sometimes you name the compound first.</span></li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>Example: magnesium chloride</h2>
+        <p>Mg<sup>2+</sup> has two bumps, but each Cl<sup>−</sup> has only one dent. It takes <b>two</b> chloride pieces to fill the gap, so the formula is <b>MgCl<sub>2</sub></b>.</p>
+        <div class="board-wrap done" id="demo-wrap"><div class="board" id="demo"></div></div>
+        <div class="controls"><button class="btn step big" id="go">Let's go! ▶</button></div>
+      </section>
+    </div>`;
   drawDemo();
   document.getElementById("go").onclick = () => { newSet(); startRound(); };
 }
 function drawDemo() {
   const host = document.getElementById("demo-wrap"); if (!host) return;
-  fitUnit(host);
-  const b = document.getElementById("demo"), sz = boardSize();
-  b.style.width = 2 * U + "px"; b.style.height = sz.h + "px";
+  fitUnit(host, 80);
+  const b = document.getElementById("demo");
+  b.style.width = 2 * U + "px"; b.style.height = 2 * dims(U).h + 4 + "px";
   b.innerHTML = boardInner(ION.Mg, ION.Cl, 1, 2, "", 0).replace(/<button/g, "<div").replace(/<\/button>/g, "</div>");
 }
 
 /* ---------- a round ---------- */
 function renderRound() {
-  const q = R0, last = qi === set.length - 1;
+  const q = R0;
   const ask = q.mode === "formula"
     ? `<p class="prompt">Build this compound, then write its formula.</p><div class="target">${cap(cname(q.cat, q.an))}</div>`
-    : `<p class="prompt">Fit these two ions together, then write the name of the compound.</p>`;
-  const tray = (list, lab) => `<div><div class="tray-label">${lab}</div><div class="tray">${list.map(i =>
-    `<button class="sp" data-k="${i.k}" aria-label="Add a ${i.name} ion">${pieceHTML(i)}<span class="nm">${i.name}</span></button>`).join("")}</div></div>`;
+    : `<p class="prompt">Fit these two ions together, then name the compound and write its formula.</p><div class="target">Name me!</div>`;
+  const tray = (list, lab, cls) => `<div class="tray-box ${cls}"><div class="tray-label">${lab}</div><div class="tray">${list.map(i =>
+    `<button class="sp" data-k="${i.k}" aria-label="Add a ${i.name} ion">${pieceHTML(i, trayU())}<span class="nm">${i.name}</span></button>`).join("")}</div></div>`;
   view.innerHTML = `
-    <div class="qhead"><h2>Compound ${qi + 1} of ${set.length}</h2><span class="score">Score: ${score}</span></div>
-    <div class="progress"><div style="width:${qi / set.length * 100}%"></div></div>
-    ${ask}
-    <div class="trays">${tray(q.trayC, "Positive ions")}${tray(q.trayA, "Negative ions")}</div>
-    <div class="board-wrap" id="bw"><div class="board" id="board"></div><div class="tally" id="tally"></div></div>
-    <div class="controls" id="build-ctl"><button class="btn ghost" id="clear">Clear the board</button></div>
-    <div class="msg" id="msg"></div>
-    <div id="answer"></div>`;
+    <div class="cols">
+      <section class="card">
+        <div class="qhead"><span class="qnum">Compound ${qi + 1} of ${set.length}</span><span class="star" id="star">★ ${score}</span></div>
+        <div class="progress"><div style="width:${qi / set.length * 100}%"></div></div>
+        ${ask}
+        <div class="trays">${tray(q.trayC, "Positive ions", "p")}${tray(q.trayA, "Negative ions", "n")}</div>
+      </section>
+      <section class="card" id="right">
+        <div class="board-wrap" id="bw"><div class="board" id="board"></div><div class="tally" id="tally"></div></div>
+        <div class="controls" id="build-ctl"><button class="btn plain" id="clear">Clear the board</button></div>
+        <div class="msg" id="msg"></div>
+        <div id="answer"></div>
+      </section>
+    </div>`;
   document.getElementById("clear").onclick = () => { if (R0.phase !== "build") return; R0.nc = R0.na = 0; say(""); drawBoard(); };
   view.querySelectorAll(".sp").forEach(el => bindDrag(el, "tray"));
   drawBoard();
-  if (q.phase !== "build") showAnswerBox();
 }
 function drawBoard(lastAdded) {
   const q = R0, bw = document.getElementById("bw"), b = document.getElementById("board");
   fitUnit(bw);
-  const sz = boardSize();
-  b.style.width = sz.w + "px"; b.style.height = sz.h + "px";
-  b.innerHTML = (q.nc || q.na) ? boardInner(q.cat, q.an, q.nc, q.na, lastAdded)
-    : `<div class="empty">Drag ions here, or tap them</div>`;
+  b.style.width = MAXU * U + "px"; b.style.height = 2 * dims(U).h + 4 + "px";
+  b.innerHTML = (q.nc || q.na) ? boardInner(q.cat, q.an, q.nc, q.na, lastAdded) : `<div class="empty">Drag ions here, or tap them</div>`;
   b.querySelectorAll(".placed").forEach(el => bindDrag(el, "board"));
-  // redraw tray pieces at the current size
-  view.querySelectorAll(".sp").forEach(el => { const i = ION[el.dataset.k]; el.querySelector(".piece").outerHTML = pieceHTML(i); });
+  view.querySelectorAll(".sp").forEach(el => { el.querySelector(".piece").outerHTML = pieceHTML(ION[el.dataset.k], trayU()); });
   const P = q.nc * q.cat.c, N = q.na * -q.an.c;
   document.getElementById("tally").innerHTML = (q.nc || q.na)
-    ? `<span class="p">Positive: ${signed(P)}</span><span class="n">Negative: ${signed(-N)}</span><span>Total: ${P === N ? "0" : signed(P - N)}</span>` : "";
+    ? `<span class="p">Positive ${signed(P)}</span><span class="n">Negative ${signed(-N)}</span><span class="z${P === N ? " ok" : ""}">Total ${P === N ? "0" : signed(P - N)}</span>` : "";
   bw.classList.toggle("done", q.phase !== "build");
 }
-function say(t, kind) {
-  R0.msg = t; R0.msgKind = kind || "";
-  const m = document.getElementById("msg"); if (!m) return;
-  m.className = "msg " + (kind || ""); m.innerHTML = t;
-}
+function say(t, kind) { const m = document.getElementById("msg"); if (m) { m.className = "msg " + (kind || ""); m.innerHTML = t ? `<span>${t}</span>` : ""; } }
 
 function addIon(k) {
-  const q = R0; if (q.phase !== "build") return;
+  const q = R0; if (!q || q.phase !== "build") return;
   const ion = ION[k];
   if (ion !== q.cat && ion !== q.an) {
-    q.slips++;
+    q.slips++; blip("bonk");
     const need = ion.c > 0 ? q.cat : q.an;
     say(`That piece is the <b>${ion.name}</b> ion, ${ionHTML(ion)}. ${cap(cname(q.cat, q.an))} needs the <b>${need.name}</b> ion.`, "bad");
     return;
   }
   const pos = ion === q.cat, n = pos ? q.nc : q.na;
-  if ((n + 1) * Math.abs(ion.c) > MAXU) { say("That row is full. Take some pieces off by tapping them or dragging them away.", "bad"); return; }
+  if ((n + 1) * Math.abs(ion.c) > MAXU) { blip("bonk"); say("That row is full. Take some pieces off by tapping them or dragging them away.", "bad"); return; }
   if (pos) q.nc++; else q.na++;
-  say("");
-  drawBoard(pos ? "c" : "a");
-  check();
+  say(""); drawBoard(pos ? "c" : "a"); check();
 }
 function removeIon(side) {
-  const q = R0; if (q.phase !== "build") return;
+  const q = R0; if (!q || q.phase !== "build") return;
   if (side === "c" && q.nc) q.nc--; else if (side === "a" && q.na) q.na--;
   say(""); drawBoard();
 }
 function check() {
   const q = R0, P = q.nc * q.cat.c, N = q.na * -q.an.c;
   if (!q.nc || !q.na || P !== N) {
+    blip("snap");
     if (q.nc && q.na) say(P > N ? "Some bumps have nothing to fit into. You need more negative charge." : "Some dents are still empty. You need more positive charge.", "info");
     return;
   }
   const [x, y] = counts(q.cat, q.an);
   if (q.nc !== x || q.na !== y) {
-    say(`The charges balance, but you have used more pieces than you need. A formula always uses the <b>smallest</b> numbers. Take some pieces off and try again.`, "info");
+    blip("snap");
+    say("The charges balance, but you have used more pieces than you need. A formula always uses the <b>smallest</b> numbers. Take some pieces off and try again.", "info");
     return;
   }
   q.phase = "type";
   drawBoard();
-  say(`Complete! ${x} × ${ionHTML(q.cat)} gives ${signed(P)} and ${y} × ${ionHTML(q.an)} gives ${signed(-N)}. Together they add up to 0.`, "good");
+  // the jigsaw is complete: parade!
+  const b = document.getElementById("board"); b.classList.add("win");
+  const r = b.getBoundingClientRect();
+  setTimeout(() => confetti(r.left + r.width / 2, r.top + r.height / 2, 90, Math.PI * 1.1), 120);
+  parade(false);
+  say(`Complete! ${x} × ${ionHTML(q.cat)} makes ${signed(P)} and ${y} × ${ionHTML(q.an)} makes ${signed(-N)}. Together they add up to 0.`, "good");
   showAnswerBox();
 }
 
 /* ---------- typing the answer ---------- */
-function showAnswerBox() {
-  const q = R0, box = document.getElementById("answer");
+const stepMode = () => R0.steps[R0.si];
+function showAnswerBox(prev) {
+  const q = R0, box = document.getElementById("answer"), f = stepMode() === "formula";
   document.getElementById("build-ctl").style.display = "none";
-  if (q.phase === "done") { showResult(); return; }
-  const f = q.mode === "formula";
-  box.innerHTML = `
-    <div class="panel" style="padding:16px;background:var(--bg);border:none">
-      <h3>${f ? "Now type the formula" : "Now type the name of the compound"}</h3>
-      ${f ? `<p class="mini" style="font-size:.9rem;color:var(--muted)">Type numbers normally, e.g. MgCl2 or Mg(NO3)2. They will turn into subscripts.</p>` : ""}
+  q.tries = 0;
+  box.innerHTML = `${prev || ""}
+    <div class="ansbox">
+      <h3>${f ? (q.steps.length > 1 ? "Now type the formula" : "Now type the formula") : "Now type the name of the compound"}</h3>
+      ${f ? `<p class="hint">Type numbers normally, like MgCl2 or Mg(NO3)2. They turn into small numbers by themselves.</p>` : ""}
       <form class="answer-row" id="af" autocomplete="off">
-        <input id="inp" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${f ? "Formula" : "Name"}">
+        <input id="inp" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="${f ? "Formula" : "Name"}">
         <button class="btn" type="submit">Check</button>
       </form>
       ${f ? `<div class="preview" id="pv"></div>` : ""}
@@ -368,113 +572,144 @@ function showAnswerBox() {
   const inp = document.getElementById("inp");
   if (f) inp.oninput = () => { document.getElementById("pv").innerHTML = prettyTyped(inp.value.replace(/\s/g, "")); };
   document.getElementById("af").onsubmit = e => { e.preventDefault(); submit(inp.value); };
-  if (window.matchMedia("(pointer:fine)").matches) inp.focus();
+  setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "nearest" }), 350);
+  if (window.matchMedia("(pointer:fine)").matches) inp.focus({ preventScroll: true });
 }
 const SUBS = "₀₁₂₃₄₅₆₇₈₉";
 function judgeFormula(raw) {
   const q = R0, want = formulaP(q.cat, q.an);
-  let s = raw.replace(/\s/g, "").replace(/[₀-₉]/g, ch => SUBS.indexOf(ch));
+  const s = raw.replace(/\s/g, "").replace(/[₀-₉]/g, ch => SUBS.indexOf(ch));
   if (s === want) return { ok: true };
-  if (!s) return { hint: "Type the formula first." };
+  if (!s) return { empty: "Type the formula first." };
   if (/[+\-−]/.test(s)) return { hint: "Leave the charges out of the formula. Just count the pieces." };
   if (s.toLowerCase() === want.toLowerCase()) return { hint: "Check your capital letters. Every symbol starts with a capital letter and any second letter is small, like Cl or Mg." };
   if (/[A-Za-z)]1(?!\d)/.test(s) && s.replace(/([A-Za-z)])1(?!\d)/g, "$1") === want) return { hint: "Don't write the number 1. If there is only one of an ion, leave the number out." };
   if (s.replace(/[()]/g, "") === want.replace(/[()]/g, ""))
     return { hint: "Look at the brackets. When you need more than one of a compound ion, put it in brackets and write the number after the bracket, like Mg(NO<sub>3</sub>)<sub>2</sub>. With only one, no brackets." };
   const [x, y] = counts(q.cat, q.an);
-  return { hint: `Count the pieces on the board: ${x} positive and ${y} negative. Write each number as a subscript after its ion${q.cat.poly || q.an.poly ? ", with brackets round a compound ion if there is more than one" : ""}.` };
+  return { hint: `Count the pieces on the board: ${x} positive and ${y} negative. Write each number as a small number after its ion${q.cat.poly || q.an.poly ? ", with brackets round a compound ion if there is more than one" : ""}.` };
 }
-const normName = s => s.toLowerCase().replace(/\s+/g, " ").trim().replace(/\s*\(\s*/g, "(").replace(/\s*\)\s*/g, ") ").replace(/\s+/g, " ").trim()
+const normName = s => s.toLowerCase().replace(/\s*\(\s*/g, "(").replace(/\s*\)\s*/g, ") ").replace(/\s+/g, " ").trim()
   .replace(/sulph/g, "sulf").replace(/aluminum/g, "aluminium");
 function judgeName(raw) {
-  const q = R0, want = cname(q.cat, q.an).toLowerCase(), s = normName(raw);
+  const q = R0, want = cname(q.cat, q.an).toLowerCase(), s = normName(raw), metal = q.cat.name.split("(")[0];
   if (s === want) return { ok: true };
-  if (!s) return { hint: "Type the name first." };
+  if (!s) return { empty: "Type the name first." };
   if (s === `${q.an.name} ${q.cat.name}`.toLowerCase()) return { hint: "Put the positive (metal) ion first, then the negative ion." };
   if (q.cat.rn && s.replace(/\(.*?\)/g, "") === want.replace(/\(.*?\)/g, ""))
-    return { hint: `${cap(q.cat.name.split("(")[0])} can form more than one ion, so the name needs a Roman numeral in brackets for its charge. ${q.cat.c}+ is (${q.cat.c === 2 ? "II" : "III"}).` };
-  if (q.cat.rn && s.startsWith(q.cat.name.split("(")[0] + " ")) return { hint: `${cap(q.cat.name.split("(")[0])} can form more than one ion, so add a Roman numeral in brackets straight after it for its ${q.cat.c}+ charge.` };
+    return { hint: `${cap(metal)} can form more than one ion, so the name needs a Roman numeral in brackets for its charge. ${q.cat.c}+ is (${q.cat.c === 2 ? "II" : "III"}).` };
+  if (q.cat.rn && s.startsWith(metal + " ")) return { hint: `${cap(metal)} can form more than one ion, so add a Roman numeral in brackets straight after it for its ${q.cat.c}+ charge.` };
   if (q.an.el && s.endsWith(q.an.el)) return { hint: `The negative ion changes its ending to <b>-ide</b>: ${q.an.el} becomes ${q.an.name}.` };
   return { hint: `Name the positive ion first (${ionHTML(q.cat)}), then the negative ion (${ionHTML(q.an)}). Check the endings: -ide for a single non-metal atom, -ate for a compound ion with oxygen.` };
 }
 function submit(raw) {
-  const q = R0; if (q.phase !== "type") return;
-  const r = q.mode === "formula" ? judgeFormula(raw) : judgeName(raw);
+  const q = R0; if (!q || q.phase !== "type") return;
+  const mode = stepMode(), r = mode === "formula" ? judgeFormula(raw) : judgeName(raw);
   const am = document.getElementById("amsg");
-  if (!r.ok && /first\.$/.test(r.hint)) { am.className = "msg info"; am.innerHTML = r.hint; return; }
+  if (r.empty) { am.className = "msg info"; am.innerHTML = `<span>${r.empty}</span>`; return; }
   q.tries++;
-  q.typed = raw.trim();
   if (r.ok || q.tries >= 2) {
-    q.correct = !!r.ok && q.tries === 1;
+    q.got.push({ mode, typed: raw.trim(), first: !!r.ok && q.tries === 1, ok: !!r.ok });
+    if (q.si < q.steps.length - 1) {
+      // name done: show how it went, then ask for the formula
+      q.si++;
+      const g = q.got[q.got.length - 1];
+      if (g.first) blip("snap"); else if (!g.ok) blip("bonk");
+      const prev = `<div class="msg ${g.first ? "good" : g.ok ? "info" : "bad"}" style="margin-bottom:12px"><span>${g.first ? "Correct name!" : g.ok ? "Correct name on your second go." : "Not quite."} It is <b>${cname(q.cat, q.an)}</b>.</span></div>`;
+      showAnswerBox(prev);
+      return;
+    }
+    q.correct = q.got.every(g => g.first);
     if (q.correct) score++;
     q.phase = "done";
-    results.push({ cat: q.cat, an: q.an, mode: q.mode, typed: q.typed, correct: q.correct, second: !!r.ok && q.tries === 2, slips: q.slips });
-    showResult(r.ok);
+    results.push({ cat: q.cat, an: q.an, got: q.got, correct: q.correct });
+    showResult();
   } else {
-    am.className = "msg bad"; am.innerHTML = "Not quite. " + r.hint + " Have one more go.";
+    blip("bonk");
+    am.className = "msg bad"; am.innerHTML = "<span>Not quite. " + r.hint + " Have one more go.</span>";
     document.getElementById("inp").select();
   }
 }
-function showResult(ok) {
-  const q = R0, box = document.getElementById("answer"), last = qi === set.length - 1;
-  if (ok === undefined) ok = q.correct;
-  const head = q.correct ? "Correct, first time!" : ok ? "Correct on your second go." : "Not this time. Here is the answer.";
+function showResult() {
+  const q = R0, box = document.getElementById("answer"), last = qi === set.length - 1, f = q.got[q.got.length - 1];
+  const two = q.got.length > 1;
+  const head = q.correct ? (two ? "Name and formula both right first time! ⭐" : "Correct, first time! ⭐")
+    : f.ok ? (two ? "Formula correct. Get everything right first time to earn a star." : "Correct on your second go.")
+    : "Not this time. Here is the answer.";
   box.innerHTML = `
-    <div class="msg ${q.correct ? "good" : ok ? "info" : "bad"}" style="display:flex;flex-direction:column;gap:8px">
+    <div class="result ${q.correct ? "good" : f.ok ? "ok" : "bad"}">
       <b>${head}</b>
       <span>${cap(cname(q.cat, q.an))}</span>
       <span class="formula">${formulaH(q.cat, q.an)}</span>
     </div>
-    <div class="controls" style="margin-top:14px"><button class="btn step" id="next">${last ? "See my results" : "Next compound"}</button></div>`;
-  view.querySelector(".score").textContent = "Score: " + score;
+    <div class="controls" style="margin-top:14px"><button class="btn step big" id="next">${last ? "See my results 🏆" : "Next compound ▶"}</button></div>`;
+  const st = document.getElementById("star"); st.textContent = "★ " + score;
+  if (q.correct) { st.classList.remove("bump"); void st.offsetWidth; st.classList.add("bump"); blip("snap"); }
   const nx = document.getElementById("next");
   nx.onclick = () => { if (last) renderEnd(); else { qi++; startRound(); } };
-  nx.focus({ preventScroll: true });
+  setTimeout(() => nx.scrollIntoView({ behavior: "smooth", block: "nearest" }), 100);
 }
 
 /* ---------- end screen ---------- */
 function renderEnd() {
   R0 = null;
-  const rows = results.map((r, i) => `<tr><td>${i + 1}</td><td>${cap(cname(r.cat, r.an))}</td><td>${formulaH(r.cat, r.an)}</td><td>${r.mode === "formula" ? "Formula" : "Name"}: ${r.mode === "formula" ? prettyTyped(r.typed) : r.typed.replace(/[<>&]/g, "")}</td><td class="${r.correct ? "tick" : "cross"}">${r.correct ? "✓" : r.second ? "2nd go" : "✗"}</td></tr>`).join("");
-  const msg = score === PER_SET ? "Perfect score. Brilliant work!" : score >= 7 ? "Great work. Look at any you missed below." : score >= 4 ? "Good effort. Check the ones you missed, then have another go." : "Keep practising. Look at the answers below, then try a new set.";
+  const stars = score >= 13 ? 3 : score >= 9 ? 2 : score >= 5 ? 1 : 0;
+  const mark = g => g.first ? `<span class="tick">✓</span>` : g.ok ? `<span class="cross">2nd go</span>` : `<span class="cross">✗</span>`;
+  const shown = g => g.mode === "formula" ? prettyTyped(g.typed) : g.typed.replace(/[<>&]/g, "");
+  const rows = results.map((r, i) => `<tr><td>${i + 1}</td><td>${cap(cname(r.cat, r.an))}</td><td>${formulaH(r.cat, r.an)}</td><td>${r.got.map(g => `${g.mode === "formula" ? "Formula" : "Name"}: ${shown(g)} ${mark(g)}`).join("<br>")}</td><td class="${r.correct ? "tick" : "cross"}">${r.correct ? "⭐" : ""}</td></tr>`).join("");
+  const msg = score === PER_SET ? "Perfect score. Brilliant work!" : score >= 11 ? "Great work! Look at any you missed below." : score >= 6 ? "Good effort. Check the ones you missed, then have another go." : "Keep practising. Look at the answers below, then try a new set.";
   view.innerHTML = `
-    <h2>Your results</h2>
-    <div><span class="big-score">${score}/${PER_SET}</span></div>
-    <p>${msg} A point is for the right answer first time.</p>
-    <div class="table-wrap"><table>
-      <thead><tr><th>#</th><th>Compound</th><th>Formula</th><th>You typed</th><th></th></tr></thead>
-      <tbody>${rows}</tbody></table></div>
-    <div class="controls"><button class="btn step" id="again">Try ${PER_SET} new compounds</button><button class="btn ghost" id="home">Back to the start</button></div>`;
-  document.getElementById("again").onclick = () => { newSet(); startRound(); window.scrollTo({ top: 0 }); };
-  document.getElementById("home").onclick = renderStart;
+    <section class="card">
+      <div class="endtop">
+        <div class="medal"><div><span><b>${score}/${PER_SET}</b><small>stars</small></span></div></div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h2>Your results</h2>
+          <div class="stars" aria-label="${stars} out of 3 stars">${[0,1,2].map(i => `<span class="${i < stars ? "" : "off"}">⭐</span>`).join("")}</div>
+          <p>${msg}</p><p class="hint">You earn a star for each compound you get right first time.</p>
+        </div>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Compound</th><th>Formula</th><th>You typed</th><th></th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      <div class="controls"><button class="btn step big" id="again">Play ${PER_SET} new compounds ▶</button><button class="btn plain" id="home">Back to the start</button></div>
+    </section>`;
+  document.getElementById("again").onclick = () => { newSet(); startRound(); };
+  document.getElementById("home").onclick = () => { renderStart(); window.scrollTo({ top: 0 }); };
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  parade(true);
+  const W = innerWidth;
+  [0, 500, 1100, 1900].forEach((d, i) => setTimeout(() => { confetti(W * (.2 + .6 * (i % 2)), innerHeight * .9, 110, Math.PI * .7); if (i === 3) confetti(W / 2, innerHeight * .9, 160, Math.PI * .9); }, d));
 }
 
 /* ---------- drag and drop (mouse, pen and touch) ---------- */
 let drag = null;
 function bindDrag(el, from) {
-  el.addEventListener("click", e => {
+  el.addEventListener("click", () => {
     if (el._dragged) { el._dragged = false; return; }
     if (from === "tray") addIon(el.dataset.k); else removeIon(el.dataset.side);
   });
   el.addEventListener("pointerdown", e => {
     el._dragged = false;
-    if (e.button !== 0 || !R0 || R0.phase !== "build") return;
-    const r = el.getBoundingClientRect(), pc = el.querySelector(".piece").getBoundingClientRect();
+    if ((e.pointerType === "mouse" && e.button !== 0) || !R0 || R0.phase !== "build" || drag) return;
+    const pc = el.querySelector(".piece").getBoundingClientRect();
     drag = { el, from, x0: e.clientX, y0: e.clientY, dx: e.clientX - pc.left, dy: e.clientY - pc.top, on: false, id: e.pointerId };
     try { el.setPointerCapture(e.pointerId); } catch (_) {}
   });
   el.addEventListener("pointermove", e => {
     if (!drag || drag.el !== el || e.pointerId !== drag.id) return;
     if (!drag.on) {
-      if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 6) return;
+      if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 8) return;
       drag.on = true;
       const g = document.createElement("div");
-      g.className = "drag-ghost"; g.innerHTML = el.querySelector(".piece").outerHTML;
+      g.className = "drag-ghost";
+      // pieces from the tray grow to board size while dragging
+      const ion = from === "tray" ? ION[el.dataset.k] : (el.dataset.side === "c" ? R0.cat : R0.an);
+      g.innerHTML = pieceHTML(ion);
+      if (from === "tray") { const k = U / trayU(); drag.dx *= k; drag.dy *= k; }
       document.body.appendChild(g); drag.g = g;
       if (from === "board") el.style.opacity = ".3";
     }
-    drag.g.style.left = (e.clientX - drag.dx) + "px";
-    drag.g.style.top = (e.clientY - drag.dy) + "px";
+    drag.g.style.transform = `translate(${e.clientX - drag.dx}px,${e.clientY - drag.dy}px)`;
     document.getElementById("bw").classList.toggle("over", overBoard(e));
     e.preventDefault();
   });
@@ -492,15 +727,17 @@ function bindDrag(el, from) {
   };
   el.addEventListener("pointerup", end);
   el.addEventListener("pointercancel", end);
+  // stop iPad Safari scrolling the page while a piece is being dragged
+  el.addEventListener("touchmove", e => { if (drag && drag.el === el) e.preventDefault(); }, { passive: false });
 }
 function overBoard(e) {
   const bw = document.getElementById("bw"); if (!bw) return false;
-  const r = bw.getBoundingClientRect();
-  return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  const r = bw.getBoundingClientRect(), m = 20;
+  return e.clientX >= r.left - m && e.clientX <= r.right + m && e.clientY >= r.top - m && e.clientY <= r.bottom + m;
 }
 
 let rz;
-window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (R0) drawBoard(); else drawDemo(); }, 120); });
+window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (R0) drawBoard(); else drawDemo(); }, 150); });
 
 renderStart();
 </script>
