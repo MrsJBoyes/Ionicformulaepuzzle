@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explaining Ionic Bonding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --sky1:#0f766e; --sky2:#0369a1; --sky3:#4338ca;
+  --card:#ffffff; --ink:#132235; --muted:#56657a; --line:#d8e2ee; --soft:#eef5fb;
+  --brand:#db2777; --brand-dk:#9d174d; --brand-ink:#ffffff;
+  --pos:#2563eb; --pos-soft:#e0ecff;
+  --neg:#ea580c; --neg-soft:#ffeddc;
+  --ring:#94a3b8; --nuc:#f1f5f9;
+  --yel:#ffd43b; --yel-dk:#d9a400;
+  --good:#16a34a; --good-soft:#dcfce7; --bad:#dc2626; --bad-soft:#fee2e2; --tip:#7c3aed; --tip-soft:#f1eaff;
+  --font:"Fredoka","Comic Sans MS","Chalkboard SE",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --sky1:#042f2e; --sky2:#082f49; --sky3:#1e1b4b;
+  --card:#14202e; --ink:#eef4fb; --muted:#a9b8cb; --line:#2c3d52; --soft:#1c2b3c;
+  --brand:#f472b6; --brand-dk:#9d174d; --brand-ink:#1f0a14;
+  --pos:#7aa7ff; --pos-soft:#1c2a4d; --neg:#fb923c; --neg-soft:#3d2414;
+  --ring:#64748b; --nuc:#1f2f42;
+  --good:#4ade80; --good-soft:#163522; --bad:#f87171; --bad-soft:#4a1d1d; --tip:#c4b5fd; --tip-soft:#2e2554;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --sky1:#042f2e; --sky2:#082f49; --sky3:#1e1b4b;
+  --card:#14202e; --ink:#eef4fb; --muted:#a9b8cb; --line:#2c3d52; --soft:#1c2b3c;
+  --brand:#f472b6; --brand-dk:#9d174d; --brand-ink:#1f0a14;
+  --pos:#7aa7ff; --pos-soft:#1c2a4d; --neg:#fb923c; --neg-soft:#3d2414;
+  --ring:#64748b; --nuc:#1f2f42;
+  --good:#4ade80; --good-soft:#163522; --bad:#f87171; --bad-soft:#4a1d1d; --tip:#c4b5fd; --tip-soft:#2e2554;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--sky1)}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font);font-size:18px;line-height:1.45;color:var(--ink);
+  background:radial-gradient(circle at 10% 6%,rgba(255,255,255,.16) 0 90px,transparent 91px),
+             radial-gradient(circle at 94% 28%,rgba(255,255,255,.10) 0 150px,transparent 151px),
+             radial-gradient(circle at 28% 96%,rgba(255,255,255,.09) 0 120px,transparent 121px),
+             linear-gradient(135deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%);
+  background-attachment:fixed;-webkit-text-size-adjust:100%}
+.wrap{max-width:1280px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700;text-wrap:balance}
+p{margin:0}
+sub,sup{font-size:.68em;line-height:0}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(1.9rem,4.4vw,3rem);color:#fff;letter-spacing:.4px;text-shadow:0 4px 0 rgba(0,0,0,.22)}
+h1 .hi{color:var(--yel);display:inline-block;transform:rotate(-3deg)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots span{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.55)}
+.dots span.w{border-radius:4px}
+.dots span.done{background:var(--yel);border-color:var(--yel)}
+.dots span.now{background:#fff;border-color:#fff;transform:scale(1.25)}
+
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 9px 0 rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:14px;min-width:0}
+.cols{display:grid;gap:16px}
+@media (min-width:880px){.cols{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start}
+  .cols .diag{position:sticky;top:12px}}
+
+.btn{font:inherit;font-weight:600;font-size:1.08rem;padding:12px 22px;border:none;border-radius:16px;background:var(--brand);color:var(--brand-ink);cursor:pointer;box-shadow:0 5px 0 var(--brand-dk);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--brand-dk)}
+.btn.y{background:var(--yel);color:#1a1300;box-shadow:0 5px 0 var(--yel-dk)}
+.btn.y:active{box-shadow:0 1px 0 var(--yel-dk)}
+.btn.plain{background:var(--soft);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.btn.plain:active{box-shadow:0 1px 0 var(--line)}
+.btn.big{font-size:1.3rem;padding:15px 30px;border-radius:20px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn:focus-visible,textarea:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+.pill{align-self:flex-start;font-weight:600;font-size:.95rem;padding:5px 14px;border-radius:999px;background:var(--tip-soft);color:var(--tip)}
+.cmp{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.cmp h2{font-size:1.6rem;text-transform:capitalize}
+.cmp .f{font-size:1.6rem;font-weight:700;color:var(--brand)}
+
+/* diagram */
+.svgbox{background:var(--soft);border-radius:18px;padding:8px}
+.svgbox svg{display:block;width:100%;height:auto;max-height:52vh}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}
+.key b.x{color:var(--pos)} .key b.d{color:var(--neg)}
+.cap{font-size:1.02rem;min-height:2.9em;font-weight:500}
+.ring{fill:none;stroke:var(--ring);stroke-width:2;transition:opacity .6s,stroke .4s,stroke-width .4s}
+.ring.fade{opacity:.45;stroke-dasharray:5 6}
+.ring.gone{opacity:0}
+.ring.glow{stroke:var(--good);stroke-width:5}
+.nuc{fill:var(--nuc);stroke:var(--ring);stroke-width:2}
+.nt{font:700 15px var(--font);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.e{transition:transform 1.15s cubic-bezier(.55,0,.3,1)}
+.e .x{stroke:var(--pos);stroke-width:3.2;stroke-linecap:round}
+.e .d{fill:var(--neg)}
+.e .halo{fill:var(--yel);opacity:0;transition:opacity .4s}
+.hl .halo{animation:halo .9s ease-in-out infinite alternate}
+@keyframes halo{from{opacity:.25}to{opacity:.95}}
+.fx{opacity:0;transition:opacity .6s}
+.fx.on{opacity:1}
+.arr{fill:none;stroke:var(--brand);stroke-width:2.5;stroke-dasharray:6 5}
+.att{stroke:var(--good);stroke-width:4;fill:none}
+.br{fill:none;stroke:var(--ink);stroke-width:3}
+.chg{font:700 22px var(--font);fill:var(--ink)}
+.lab{font:600 15px var(--font);fill:var(--muted);text-anchor:middle;transition:opacity .5s}
+.attl{font:700 15px var(--font);fill:var(--good);text-anchor:middle}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.st{display:grid;grid-template-columns:38px 1fr;gap:4px 12px;background:var(--soft);border-radius:16px;padding:12px 14px;border:3px solid transparent;transition:border-color .3s,background .3s}
+.st .n{grid-row:span 3;width:38px;height:38px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;display:grid;place-items:center;font-size:1.1rem}
+.st .q{font-weight:600}
+.st.ok{border-color:var(--good);background:var(--good-soft)}
+.st.ok .n{background:var(--good)}
+.st.no{border-color:var(--bad);background:var(--bad-soft)}
+.st.no .n{background:var(--bad)}
+.st.dim{opacity:.5}
+.st.now{border-color:var(--yel)}
+textarea{font:inherit;font-size:1.02rem;width:100%;min-height:2.6em;resize:vertical;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);color:var(--ink);line-height:1.35}
+textarea[readonly]{background:transparent;border-color:transparent;padding-left:0;resize:none}
+.ans{font-size:1.04rem}
+.ans.hide{display:none}
+.fb{font-size:.95rem;display:flex;flex-direction:column;gap:4px}
+.fb:empty{display:none}
+.fb .good{color:var(--good);font-weight:700}
+.fb ul{margin:0;padding-left:1.2em;color:var(--bad)}
+.fb .tip{color:var(--tip)}
+.fb .model{background:var(--card);border-radius:10px;padding:6px 10px;border-left:5px solid var(--good)}
+.fb .model b{color:var(--good)}
+
+/* start + end */
+.intro{display:grid;gap:16px}
+@media (min-width:880px){.intro{grid-template-columns:1.1fr .9fr}}
+.lede{font-size:1.12rem;color:var(--muted)}
+.chunks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:c}
+.chunks li{counter-increment:c;display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px;font-weight:500}
+.chunks li::before{content:counter(c);flex:none;width:32px;height:32px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700}
+.score{font-size:clamp(3rem,10vw,5.5rem);font-weight:700;color:var(--brand);line-height:1}
+.res{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.res li{background:var(--soft);border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;font-weight:500;text-transform:capitalize}
+.res li b{color:var(--brand)}
+.banner{font-weight:700;font-size:1.1rem;color:var(--good);background:var(--good-soft);border-radius:14px;padding:8px 14px;align-self:flex-start}
+@media (prefers-reduced-motion:reduce){.e,.fx,.ring{transition:none}.hl .halo{animation:none;opacity:.8}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Explaining <span class="hi">ionic</span> bonding</h1>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </header>
+  <main id="view" aria-live="polite"></main>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ---------------- data ---------------- */
+var METALS={
+  Li:{sym:"Li",name:"lithium",sh:[2,1],al:[]},
+  Na:{sym:"Na",name:"sodium",sh:[2,8,1],al:[]},
+  K:{sym:"K",name:"potassium",sh:[2,8,8,1],al:[]},
+  Mg:{sym:"Mg",name:"magnesium",sh:[2,8,2],al:[]},
+  Ca:{sym:"Ca",name:"calcium",sh:[2,8,8,2],al:[]},
+  Al:{sym:"Al",name:"aluminium",sh:[2,8,3],al:["aluminum"]}
+};
+var NONMETALS={
+  N:{sym:"N",name:"nitrogen",ide:"nitride",sh:[2,5],al:[]},
+  P:{sym:"P",name:"phosphorus",ide:"phosphide",sh:[2,8,5],al:["phosphorous"]},
+  O:{sym:"O",name:"oxygen",ide:"oxide",sh:[2,6],al:[]},
+  S:{sym:"S",name:"sulfur",ide:"sulfide",sh:[2,8,6],al:["sulphur","sulphide"]},
+  F:{sym:"F",name:"fluorine",ide:"fluoride",sh:[2,7],al:["flourine","flouride"]},
+  Cl:{sym:"Cl",name:"chlorine",ide:"chloride",sh:[2,8,7],al:[]}
+};
+function gcd(x,y){return y?gcd(y,x%y):x}
+function makeComp(ms,xs){
+  var M=METALS[ms],X=NONMETALS[xs];
+  var n=M.sh[M.sh.length-1], m=8-X.sh[X.sh.length-1], g=gcd(n,m);
+  return {M:M,X:X,n:n,m:m,a:m/g,b:n/g};
+}
+var WORKED=[makeComp("Na","Cl"),makeComp("Mg","O"),makeComp("Mg","Cl")];
+var BANK=[];
+Object.keys(METALS).forEach(function(ms){Object.keys(NONMETALS).forEach(function(xs){
+  var key=ms+xs;
+  if(key==="NaCl"||key==="MgO"||key==="MgCl"||key==="AlCl")return; // worked examples; AlCl3 is not a good ionic example
+  BANK.push(makeComp(ms,xs));
+});});
+
+/* ---------------- text helpers ---------------- */
+function sub(k){return k>1?"<sub>"+k+"</sub>":""}
+function formula(c){return c.M.sym+sub(c.a)+c.X.sym+sub(c.b)}
+function cname(c){return c.M.name+" "+c.X.ide}
+function chgTxt(k,neg){return (k>1?k:"")+(neg?"−":"+")}
+function ionHTML(el,k,neg){return el.sym+"<sup>"+chgTxt(k,neg)+"</sup>"}
+function pl(k){return k===1?"":"s"}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+function prompts(c){
+  return [
+    c.a===1?"What happens to the "+c.M.name+" atom?":"What happens to each "+c.M.name+" atom?",
+    (c.a>1||c.b>1)?"Where do the electrons go? How many of each atom are needed?":"Where do the electrons go?",
+    "Which ions are formed? Include their charges.",
+    "What is the electron arrangement of the ions like now?",
+    "What holds the ions together?"
+  ];
+}
+function starters(c){
+  return [
+    c.a===1?"The "+c.M.name+" atom…":"Each "+c.M.name+" atom…",
+    "The electrons are transferred to…",
+    "The ions formed are…",
+    "The ions now have…",
+    "The ions are held together by…"
+  ];
+}
+function models(c){
+  var M=c.M.name,X=c.X.name,n=c.n,m=c.m,a=c.a,b=c.b,t2;
+  if(a===1&&b===1) t2=(n===1?"The electron is":"The "+n+" electrons are")+" transferred to the "+X+" atom, which gains "+m+" electron"+pl(m)+".";
+  else if(a===1) t2="Each "+X+" atom can only gain "+m+" electron"+pl(m)+", so "+b+" "+X+" atoms are needed. "+m+" electron"+(m===1?" is":"s are")+" transferred to each "+X+" atom.";
+  else if(b===1) t2="The "+X+" atom needs to gain "+m+" electrons, so "+a+" "+M+" atoms are needed. Each "+M+" atom transfers "+n+" electron"+pl(n)+" to the "+X+" atom.";
+  else t2=a+" "+M+" atoms lose "+(a*n)+" electrons in total. Each "+X+" atom gains "+m+" electrons, so the electrons are transferred to "+b+" "+X+" atoms.";
+  var mp=a===1?"a "+M+" ion, "+ionHTML(c.M,n,false)+",":a+" "+M+" ions, "+ionHTML(c.M,n,false)+",";
+  var xp=b===1?"a "+c.X.ide+" ion, "+ionHTML(c.X,m,true)+",":b+" "+c.X.ide+" ions, "+ionHTML(c.X,m,true)+",";
+  return [
+    (a===1?"The ":"Each ")+M+" atom loses "+n+" electron"+pl(n)+" from its outer shell.",
+    t2,
+    cap(mp)+" and "+xp+" are formed.",
+    (a+b===2?"Both":"All the")+" ions now have a full outer shell of electrons (the same electron arrangement as a noble gas).",
+    "The positive and negative ions are oppositely charged, so they are held together by strong electrostatic attraction. This is the ionic bond."
+  ];
+}
+
+/* ---------------- marking ---------------- */
+function lev(s,t){
+  var m=s.length,n=t.length,d=[],i,j;
+  for(i=0;i<=n;i++)d[i]=i;
+  for(i=1;i<=m;i++){var prev=d[0];d[0]=i;for(j=1;j<=n;j++){var tmp=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(s[i-1]===t[j-1]?0:1));prev=tmp;}}
+  return d[n];
+}
+function feq(t,w){
+  if(t===w)return true;
+  var L=w.length; if(L<=4)return false;
+  if(Math.abs(t.length-L)>2)return false;
+  var d=lev(t,w); return L<=7?d<=1:d<=2;
+}
+function norm(s){
+  s=String(s||"").replace(/<[^>]+>/g,"").toLowerCase();
+  s=s.replace(/⁺/g,"+").replace(/[⁻−–—]/g,"-").replace(/¹/g,"1").replace(/²/g,"2").replace(/³/g,"3");
+  s=s.replace(/['’]s\b/g,"");
+  s=s.replace(/\+/g," plus ");
+  s=s.replace(/-(?![a-z])/g," minus ").replace(/-/g," ");
+  s=s.replace(/([a-z])(\d)/g,"$1 $2").replace(/(\d)([a-z])/g,"$1 $2");
+  return s.split(/[^a-z0-9]+/).filter(Boolean);
+}
+function has(T,list){
+  for(var i=0;i<list.length;i++){
+    var w=list[i];
+    if(w.slice(-1)==="*"){var st=w.slice(0,-1);for(var j=0;j<T.length;j++)if(T[j].indexOf(st)===0)return true;}
+    else if(w.indexOf(" ")>0){var p=w.split(" ");for(var k=0;k+p.length<=T.length;k++){var ok=true;for(var q=0;q<p.length;q++)if(!feq(T[k+q],p[q])){ok=false;break;}if(ok)return true;}}
+    else for(var j2=0;j2<T.length;j2++)if(feq(T[j2],w))return true;
+  }
+  return false;
+}
+var NUMW={1:["1","one","single"],2:["2","two"],3:["3","three"],4:["4","four"],5:["5","five"],6:["6","six"]};
+function isElec(t){return feq(t,"electron")||feq(t,"electrons")}
+function hasNum(T,k,atoms){
+  for(var i=0;i<T.length;i++){
+    if(NUMW[k].indexOf(T[i])>=0)return true;
+    if(k===1&&(T[i]==="a"||T[i]==="an")&&T[i+1]&&(isElec(T[i+1])||(T[i+2]&&isElec(T[i+2]))))return true;
+    if(k===1&&!atoms&&isElec(T[i])&&T[i].slice(-1)!=="s")return true;
+    if(k===2&&atoms&&T[i]==="both")return true;
+  }
+  return false;
+}
+function mentions(T,el){
+  if(T.indexOf(el.sym.toLowerCase())>=0)return true;
+  var words=[el.name].concat(el.ide?[el.ide]:[]).concat(el.al);
+  return has(T,words);
+}
+var LOSE=["los*","loos*","lost","giv*","gave","donat*","transf*","remov*","releas*"];
+var LOSE_STRICT=["los*","loos*","lost"];
+var GAIN=["gain*","accept*","receiv*","recei*","recie*","take*","took","get*","got"];
+var POS=["plus","positiv*","cation*"], NEG=["minus","negativ*","anion*"];
+
+function mark(c,i,text){
+  var T=norm(text), miss=[], tips=[];
+  if(!T.length)return {ok:false,miss:["Write your answer in this box."],tips:[]};
+  if(has(T,["shar*","covalent*"]))miss.push("Ionic bonding is about electrons being <b>transferred</b>, not shared.");
+  if(has(T,["proton*","neutron*"])&&i<2)miss.push("It is <b>electrons</b> that move, not protons or neutrons.");
+  var M=c.M,X=c.X;
+  if(i===0){
+    var lose=has(T,LOSE);
+    if(!lose&&has(T,GAIN))miss.push("Metal atoms <b>lose</b> electrons, they don't gain them.");
+    else if(!lose)miss.push("Say what happens to the electrons: does the "+M.name+" atom lose or gain them?");
+    if(!has(T,["electron","electrons"]))miss.push("Use the word <b>electrons</b>.");
+    if(!hasNum(T,c.n,false))miss.push("Say <b>how many</b> electrons each "+M.name+" atom loses. Count its outer shell.");
+  }
+  if(i===1){
+    if(!mentions(T,X))miss.push("Say which atom the electrons go to.");
+    else if(has(T,LOSE_STRICT)&&!has(T,GAIN)&&T.indexOf("to")<0)miss.push("The "+X.name+" atom <b>gains</b> electrons, it doesn't lose them.");
+    if(!hasNum(T,c.m,false))miss.push("Say <b>how many</b> electrons each "+X.name+" atom gains.");
+    if(c.b>1&&!hasNum(T,c.b,true))miss.push("Say how many <b>"+X.name+" atoms</b> are needed.");
+    if(c.a>1&&!hasNum(T,c.a,true))miss.push("Say how many <b>"+M.name+" atoms</b> are needed.");
+  }
+  if(i===2){
+    if(!mentions(T,M))miss.push("Name the "+M.name+" ion.");
+    if(!mentions(T,X))miss.push("Name the "+X.ide+" ion.");
+    if(!has(T,POS))miss.push("Give the charge on the "+M.name+" ion. Is it positive or negative?");
+    else if(c.n>1&&!hasNum(T,c.n,true))miss.push("How big is the charge on the "+M.name+" ion?");
+    if(!has(T,NEG))miss.push("Give the charge on the "+X.ide+" ion. Is it positive or negative?");
+    else if(c.m>1&&!hasNum(T,c.m,true))miss.push("How big is the charge on the "+X.ide+" ion?");
+    var ideNear=T.some(function(t){return feq(t,X.ide)&&lev(t,X.ide)<lev(t,X.name)})||X.al.some(function(w){return /ide$/.test(w)&&T.indexOf(w)>=0});
+    var elNear=T.some(function(t){return feq(t,X.name)&&lev(t,X.name)<=lev(t,X.ide)});
+    if(elNear&&!ideNear)tips.push("Top tip: the negative ion is called a <b>"+X.ide+"</b> ion. Non-metal ions end in -ide.");
+  }
+  if(i===3){
+    var full=has(T,["full*","complet*","fill*","octet*","noble gas","noble gases","nobel gas"])||((T.indexOf("eight")>=0||T.indexOf("8")>=0)&&has(T,["outer*"]));
+    if(!full){ if(has(T,["stabl*"]))miss.push("Say <b>why</b> they are stable: what is their outer shell like?");
+      else miss.push("Describe the outer shell of the ions. Is it full?"); }
+    if(!has(T,["both","all","each","every","they","them","their","ions"])&&!(mentions(T,M)&&mentions(T,X)))miss.push("Make it clear that <b>both</b> ions have this.");
+  }
+  if(i===4){
+    if(!has(T,["attract*","atract*","atttract*","force*","pull*","held","hold*"]))miss.push("Say what the ions do to each other: they <b>attract</b>.");
+    if(!has(T,["electrostatic","electro static","electrostatically"]))miss.push("Use the key word <b>electrostatic</b>.");
+    if(!has(T,["opposit*","oposit*","oppisit*"])&&!(has(T,POS)&&has(T,NEG)))miss.push("Say <b>why</b> they attract: they have <b>opposite charges</b>.");
+    if(has(T,["molecul*"]))tips.push("Top tip: ionic compounds are made of ions, not molecules.");
+  }
+  return {ok:miss.length===0,miss:miss,tips:tips};
+}
+
+/* ---------------- diagram ---------------- */
+var SVGNS="http://www.w3.org/2000/svg";
+function R(k){return 22+17*k}
+function mk(tag,attrs,parent){var e=document.createElementNS(SVGNS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function slotPos(cx,cy,shell,count,slot){
+  var r=R(shell),ang;
+  if(shell===1){ang=slot===0?Math.PI:0;}
+  else{
+    var order=[-Math.PI/2,Math.PI/2,Math.PI,0],p=slot%4,second=slot>=4;
+    var paired=count>p+4;
+    var d=9/r;
+    ang=order[p]+(paired?(second?d:-d):0);
+  }
+  return [cx+r*Math.cos(ang),cy+r*Math.sin(ang)];
+}
+function setPos(g,p){g.style.transform="translate("+p[0].toFixed(1)+"px,"+p[1].toFixed(1)+"px)"}
+
+function Diagram(c,host){
+  var a=c.a,b=c.b,M=c.M,X=c.X,sM=M.sh.length,sX=X.sh.length;
+  var atoms=[],i,k;
+  for(i=0;i<a;i++)atoms.push({kind:"m",el:M,s:sM});
+  for(k=0;k<b;k++)atoms.push({kind:"x",el:X,s:sX});
+  var rows=(a===1&&b===1)?[atoms]:[atoms.slice(0,a),atoms.slice(a)];
+  var gap=14,padY=40,labH=34,y=10,W=0;
+  rows.forEach(function(row){
+    var mr=Math.max.apply(null,row.map(function(t){return R(t.s)}));
+    var widths=row.map(function(t){return 2*(R(t.s)+30)});
+    var rw=widths.reduce(function(p,q){return p+q},0)+gap*(row.length-1);
+    row._mr=mr;row._rw=rw;row._widths=widths;row._cy=y+padY+mr;
+    y=row._cy+mr+labH+10;
+    W=Math.max(W,rw);
+  });
+  W+=20; var H=y;
+  rows.forEach(function(row){var x=(W-row._rw)/2;row.forEach(function(t,j){t.cx=x+row._widths[j]/2;t.cy=row._cy;x+=row._widths[j]+gap;});});
+  var svg=mk("svg",{viewBox:"0 0 "+W.toFixed(0)+" "+H.toFixed(0),role:"img","aria-label":"Dot and cross diagram of "+cname(c)});
+  var defs=mk("defs",{},svg);
+  var mkr=mk("marker",{id:"ah",viewBox:"0 0 10 10",refX:"8",refY:"5",markerWidth:"7",markerHeight:"7",orient:"auto-start-reverse"},defs);
+  mk("path",{d:"M0,0 L10,5 L0,10 z",fill:"var(--brand)"},mkr);
+  var mkr2=mk("marker",{id:"ah2",viewBox:"0 0 10 10",refX:"7",refY:"5",markerWidth:"5",markerHeight:"5",orient:"auto-start-reverse"},defs);
+  mk("path",{d:"M0,0 L10,5 L0,10 z",fill:"var(--good)"},mkr2);
+  var gR=mk("g",{},svg),gA=mk("g",{},svg),gE=mk("g",{},svg),gB=mk("g",{},svg);
+  var rings=[],els=[],fx={arr:[],br:[],att:[]},labs=[];
+  atoms.forEach(function(t){
+    t.rings=[];
+    for(var s=1;s<=t.s;s++){var r=mk("circle",{cx:t.cx,cy:t.cy,r:R(s),"class":"ring"},gR);t.rings.push(r);}
+    mk("circle",{cx:t.cx,cy:t.cy,r:18,"class":"nuc"},gR);
+    var tx=mk("text",{x:t.cx,y:t.cy,"class":"nt"},gR);tx.textContent=t.el.sym;
+    // labels
+    var ly=t.cy+R(t.s)+26;
+    var conf=t.el.sh.join(","), ionConf=t.kind==="m"?t.el.sh.slice(0,-1).join(","):t.el.sh.slice(0,-1).concat([8]).join(",");
+    var l1=mk("text",{x:t.cx,y:ly,"class":"lab"},gB);l1.textContent=t.el.sym+" atom  "+conf;
+    var l2=mk("text",{x:t.cx,y:ly,"class":"lab",opacity:0},gB);
+    var chg=t.kind==="m"?chgTxt(c.n,false):chgTxt(c.m,true);
+    l2.appendChild(document.createTextNode(t.el.sym));
+    var sp=mk("tspan",{dy:"-6","font-size":"11"},l2);sp.textContent=chg;
+    var sp2=mk("tspan",{dy:"6"},l2);sp2.textContent=" ion  "+ionConf;
+    labs.push([l1,l2]);
+    // brackets + charge
+    var ri=R(t.kind==="m"?t.s-1:t.s)+12, g=mk("g",{"class":"fx"},gB);
+    mk("path",{d:"M"+(t.cx-ri+8)+","+(t.cy-ri)+" h-8 v"+(2*ri)+" h8","class":"br"},g);
+    mk("path",{d:"M"+(t.cx+ri-8)+","+(t.cy-ri)+" h8 v"+(2*ri)+" h-8","class":"br"},g);
+    var ct=mk("text",{x:t.cx+ri+3,y:t.cy-ri+6,"class":"chg"},g);ct.textContent=chg;
+    fx.br.push(g);
+    t.ionR=ri;
+  });
+  function mkE(kind,p0,p1,outer){
+    var g=mk("g",{"class":"e"},gE);
+    mk("circle",{r:11,"class":"halo"},g);
+    if(kind==="x"){mk("path",{d:"M-5,-5 L5,5 M5,-5 L-5,5","class":"x"},g);}
+    else mk("circle",{r:5.5,"class":"d"},g);
+    var o={g:g,p0:p0,p1:p1,outer:outer};els.push(o);setPos(g,p0);return o;
+  }
+  // inner electrons + non-metal outer
+  atoms.forEach(function(t){
+    var last=t.s;
+    for(var s=1;s<=t.s;s++){
+      var cnt=t.el.sh[s-1];
+      if(t.kind==="m"&&s===last)continue;
+      for(var q=0;q<cnt;q++){
+        var p0=slotPos(t.cx,t.cy,s,cnt,q);
+        var p1=(t.kind==="x"&&s===last)?slotPos(t.cx,t.cy,s,8,q):p0;
+        mkE(t.kind==="m"?"x":"d",p0,p1,false);
+      }
+    }
+  });
+  // transfer mapping
+  var mAtoms=atoms.filter(function(t){return t.kind==="m"}),xAtoms=atoms.filter(function(t){return t.kind==="x"});
+  var xi=0,vac=0;
+  mAtoms.forEach(function(t){
+    for(var q=0;q<c.n;q++){
+      var tx=xAtoms[xi],slot=8-c.m+vac;
+      var p0=slotPos(t.cx,t.cy,t.s,c.n,q),p1=slotPos(tx.cx,tx.cy,tx.s,8,slot);
+      mkE("x",p0,p1,true);
+      var mx=(p0[0]+p1[0])/2,my=(p0[1]+p1[1])/2,dx=p1[0]-p0[0],dy=p1[1]-p0[1],len=Math.hypot(dx,dy)||1;
+      var cxp=mx-dy/len*28,cyp=my+dx/len*28;
+      var sx=p0[0]+dx/len*12,sy=p0[1]+dy/len*12,ex=p1[0]-dx/len*12,ey=p1[1]-dy/len*12;
+      fx.arr.push(mk("path",{d:"M"+sx+","+sy+" Q"+cxp+","+cyp+" "+ex+","+ey,"class":"arr fx","marker-end":"url(#ah)"},gA));
+      vac++; if(vac===c.m){vac=0;xi++;}
+    }
+  });
+  // attraction arrows
+  if(rows.length===1){
+    var A=atoms[0],B=atoms[1],x1=A.cx+A.ionR+24,x2=B.cx-B.ionR-6;
+    var gg=mk("g",{"class":"fx"},gA);
+    mk("path",{d:"M"+x1+","+A.cy+" L"+x2+","+B.cy,"class":"att","marker-end":"url(#ah2)","marker-start":"url(#ah2)"},gg);
+    fx.att.push(gg);
+  } else {
+    var done={};
+    mAtoms.forEach(function(t){
+      var best=xAtoms.slice().sort(function(p,q){return Math.abs(p.cx-t.cx)-Math.abs(q.cx-t.cx)})[0];
+      var g3=mk("g",{"class":"fx"},gA);
+      var dx=best.cx-t.cx,dy=best.cy-t.cy,len=Math.hypot(dx,dy);
+      var s0=t.ionR+6,s1=best.ionR+6;
+      mk("path",{d:"M"+(t.cx+dx/len*s0)+","+(t.cy+dy/len*s0)+" L"+(best.cx-dx/len*s1)+","+(best.cy-dy/len*s1),"class":"att","marker-end":"url(#ah2)","marker-start":"url(#ah2)"},g3);
+      fx.att.push(g3);
+    });
+  }
+  host.innerHTML="";host.appendChild(svg);
+  var cur=-1;
+  function stage(sn){
+    if(sn===cur)return;cur=sn;
+    els.forEach(function(o){setPos(o.g,sn>=2?o.p1:o.p0);o.g.classList.toggle("hl",o.outer&&sn===1)});
+    fx.arr.forEach(function(e){e.classList.toggle("on",sn===1)});
+    fx.br.forEach(function(e){e.classList.toggle("on",sn>=3)});
+    fx.att.forEach(function(e){e.classList.toggle("on",sn>=5)});
+    atoms.forEach(function(t,j){
+      var outer=t.rings[t.s-1];
+      if(t.kind==="m"){outer.classList.toggle("fade",sn===2);outer.classList.toggle("gone",sn>=3);
+        if(t.s>1)t.rings[t.s-2].classList.toggle("glow",sn===4);}
+      else outer.classList.toggle("glow",sn===4);
+      labs[j][0].setAttribute("opacity",sn>=3?0:1);labs[j][1].setAttribute("opacity",sn>=3?1:0);
+    });
+  }
+  // place without animation first
+  svg.querySelectorAll(".e").forEach(function(g){g.style.transition="none"});
+  stage(0);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){svg.querySelectorAll(".e").forEach(function(g){g.style.transition=""})})});
+  return {stage:stage};
+}
+function captions(c,practice){
+  var M=c.M.name,X=c.X.name;
+  return [
+    "These are the atoms before they react. Look at the outer shell of each atom.",
+    "The "+M+" atom"+(c.a>1?"s":"")+" ha"+(c.a>1?"ve ":"s ")+c.n+" outer electron"+pl(c.n)+" each. "+(c.n===1?"It is":"They are")+" transferred to the "+X+" atom"+(c.b>1?"s":"")+".",
+    "The electrons have moved. Each "+X+" atom has gained "+c.m+" electron"+pl(c.m)+".",
+    practice?"The atoms have become ions.":"Ions have formed: "+ionHTML(c.M,c.n,false)+" and "+ionHTML(c.X,c.m,true)+".",
+    "Every ion now has a full outer shell (shown in green).",
+    "The oppositely charged ions attract each other: strong electrostatic attraction."
+  ];
+}
+
+/* ---------------- app ---------------- */
+var view=document.getElementById("view"),dotsEl=document.getElementById("dots");
+var S={set:[],scores:[]};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pickSet(){
+  for(var tries=0;tries<200;tries++){
+    var s=shuffle(BANK).slice(0,5),uneven=s.filter(function(c){return c.a>1||c.b>1}).length;
+    var ms={};s.forEach(function(c){ms[c.M.sym]=1});
+    if(uneven>=2&&uneven<=4&&Object.keys(ms).length>=3)return s;
+  }
+  return shuffle(BANK).slice(0,5);
+}
+function dots(kind,idx){
+  var h="";
+  for(var i=0;i<3;i++)h+='<span class="w '+(kind==="w"?(i<idx?"done":i===idx?"now":""):(kind==="p"||kind==="end"?"done":""))+'"></span>';
+  for(var j=0;j<5;j++)h+='<span class="'+(kind==="p"?(j<idx?"done":j===idx?"now":""):kind==="end"?"done":"")+'"></span>';
+  dotsEl.innerHTML=kind==="start"?"":h;
+}
+function go(fn){fn();window.scrollTo({top:0,behavior:"smooth"})}
+
+function startScreen(){
+  dots("start");
+  view.innerHTML='<div class="intro">'+
+   '<section class="card"><p class="lede">When a metal reacts with a non-metal, electrons are transferred and ions are formed. You will explain what happens in five short chunks, using the dot-and-cross diagram to help you.</p>'+
+   '<ol class="chunks"><li>What happens to the metal atom?</li><li>Where do the electrons go?</li><li>Which ions are formed?</li><li>What is the electron arrangement of the ions like now?</li><li>What holds the ions together?</li></ol></section>'+
+   '<section class="card"><h2>How it works</h2><p class="lede">First watch 3 worked examples. Then explain 5 compounds yourself by typing into the boxes. You get two tries at each box.</p>'+
+   '<div class="controls"><button class="btn big y" id="bw">Start worked examples ▶</button><button class="btn plain" id="bp">Skip to practice</button></div></section></div>';
+  document.getElementById("bw").onclick=function(){go(function(){worked(0)})};
+  document.getElementById("bp").onclick=function(){go(startPractice)};
+}
+
+function itemLayout(c,pillTxt){
+  view.innerHTML='<div class="cols"><section class="card diag"><span class="pill">'+pillTxt+'</span>'+
+   '<div class="cmp"><h2>'+cname(c)+'</h2><span class="f">'+formula(c)+'</span></div>'+
+   '<div class="svgbox" id="svgbox"></div>'+
+   '<div class="key"><span><b class="x">×</b> = '+c.M.name+' electron</span><span><b class="d">●</b> = '+c.X.name+' electron</span></div>'+
+   '<p class="cap" id="cap"></p><div class="controls" id="dctl"></div></section>'+
+   '<section class="card"><ol class="steps" id="steps"></ol><div class="controls" id="ctl"></div></section></div>';
+  return Diagram(c,document.getElementById("svgbox"));
+}
+
+function worked(w){
+  var c=WORKED[w];dots("w",w);
+  var D=itemLayout(c,"Worked example "+(w+1)+" of 3"),P=prompts(c),A=models(c),C=captions(c,false),rev=0;
+  var stepsEl=document.getElementById("steps"),ctl=document.getElementById("ctl"),cap=document.getElementById("cap");
+  stepsEl.innerHTML=P.map(function(p,i){return '<li class="st dim" id="s'+i+'"><span class="n">'+(i+1)+'</span><span class="q">'+p+'</span><span class="ans hide">'+A[i]+'</span></li>'}).join("");
+  function upd(){
+    D.stage(rev);cap.innerHTML=C[rev];
+    for(var i=0;i<5;i++){var li=document.getElementById("s"+i);li.classList.toggle("dim",i>=rev);li.classList.toggle("now",i===rev-1);li.querySelector(".ans").classList.toggle("hide",i>=rev);}
+    if(rev<5)ctl.innerHTML='<button class="btn y big" id="nx">'+(rev===0?"Start the explanation ▶":"Next step ▶")+'</button>';
+    else ctl.innerHTML=w<2?'<button class="btn big" id="nx">Next example ▶</button>':'<button class="btn big" id="nx">Start practice ▶</button>';
+    if(rev===5)ctl.innerHTML+='<button class="btn plain" id="rp">↺ Watch again</button>';
+    document.getElementById("nx").onclick=function(){
+      if(rev<5){rev++;upd();}
+      else go(function(){w<2?worked(w+1):startPractice()});
+    };
+    var rp=document.getElementById("rp");if(rp)rp.onclick=function(){rev=0;upd()};
+  }
+  upd();
+}
+
+function startPractice(){S.set=pickSet();S.scores=[];practice(0)}
+function practice(pi){
+  var c=S.set[pi];dots("p",pi);
+  var D=itemLayout(c,"Question "+(pi+1)+" of 5"),P=prompts(c),A=models(c),C=captions(c,true),ST=starters(c);
+  var stepsEl=document.getElementById("steps"),ctl=document.getElementById("ctl"),cap=document.getElementById("cap"),dctl=document.getElementById("dctl");
+  // diagram stepper (atoms -> ions)
+  var ds=0,labels=["Which electrons move? ▶","Transfer them ▶","Make the ions ▶"];
+  function dupd(){
+    D.stage(ds);cap.innerHTML=C[ds];
+    dctl.innerHTML=(ds<3?'<button class="btn y" id="dn">'+labels[ds]+'</button>':'')+(ds>0?'<button class="btn plain" id="db">↺ Atoms again</button>':'');
+    var dn=document.getElementById("dn"),db=document.getElementById("db");
+    if(dn)dn.onclick=function(){ds++;dupd()};
+    if(db)db.onclick=function(){ds=0;dupd()};
+  }
+  dupd();
+  stepsEl.innerHTML=P.map(function(p,i){return '<li class="st" id="s'+i+'"><span class="n">'+(i+1)+'</span><label class="q" for="t'+i+'">'+p+'</label>'+
+    '<textarea id="t'+i+'" rows="2" placeholder="'+ST[i]+'" autocomplete="off"></textarea><div class="fb" id="f'+i+'"></div></li>'}).join("");
+  stepsEl.querySelectorAll("textarea").forEach(function(t){t.addEventListener("input",function(){t.style.height="auto";t.style.height=t.scrollHeight+4+"px"})});
+  var ok=[false,false,false,false,false],tries=0,finished=false;
+  function buttons(){
+    if(finished){
+      var got=ok.filter(Boolean).length;
+      ctl.innerHTML=(got===5?'<span class="banner">⭐ Perfect explanation!</span>':'')+'<button class="btn big" id="nx">'+(pi<4?"Next question ▶":"See my score ▶")+'</button>';
+      document.getElementById("nx").onclick=function(){go(function(){pi<4?practice(pi+1):endScreen()})};
+    } else {
+      ctl.innerHTML='<button class="btn big y" id="ck">'+(tries===0?"Check my answers":"Check again (last try)")+'</button>'+(tries>0?'<button class="btn plain" id="gv">Show model answers</button>':'');
+      document.getElementById("ck").onclick=check;
+      var gv=document.getElementById("gv");if(gv)gv.onclick=finish;
+    }
+  }
+  function check(){
+    tries++;
+    for(var i=0;i<5;i++){
+      if(ok[i])continue;
+      var ta=document.getElementById("t"+i),res=mark(c,i,ta.value),li=document.getElementById("s"+i),fb=document.getElementById("f"+i);
+      ok[i]=res.ok;li.classList.toggle("ok",res.ok);li.classList.toggle("no",!res.ok);
+      var h=res.ok?'<span class="good">✔ Spot on!</span>':'<ul>'+res.miss.slice(0,3).map(function(m){return "<li>"+m+"</li>"}).join("")+'</ul>';
+      res.tips.forEach(function(t){h+='<span class="tip">'+t+'</span>'});
+      fb.innerHTML=h;
+      if(res.ok)ta.readOnly=true;
+    }
+    if(ok.every(Boolean)||tries>=2)finish(); else buttons();
+  }
+  function finish(){
+    finished=true;
+    for(var i=0;i<5;i++){
+      var li=document.getElementById("s"+i),fb=document.getElementById("f"+i),ta=document.getElementById("t"+i);
+      ta.readOnly=true;li.classList.toggle("ok",ok[i]);li.classList.toggle("no",!ok[i]);
+      if(!fb.innerHTML)fb.innerHTML='<ul><li>Not checked.</li></ul>';
+      fb.innerHTML+='<div class="model"><b>Model answer:</b> '+A[i]+'</div>';
+    }
+    S.scores[pi]=ok.filter(Boolean).length;
+    if(ds<3){ds=3;dupd();}
+    buttons();
+  }
+  buttons();
+}
+
+function endScreen(){
+  dots("end");
+  var tot=S.scores.reduce(function(p,q){return p+q},0),pct=tot/25;
+  var msg=pct===1?"Perfect! You can explain ionic bonding like an expert.":pct>=.8?"Excellent work! Just a few details to polish.":pct>=.5?"Good effort! Look back at the model answers and try again.":"Keep practising. Watch the worked examples again, then have another go.";
+  view.innerHTML='<section class="card" style="align-items:flex-start"><h2>Your score</h2><div class="score">'+tot+' / 25</div><p class="lede">'+msg+'</p>'+
+   '<ul class="res" style="width:100%">'+S.set.map(function(c,i){return '<li><span>'+cname(c)+' ('+formula(c)+')</span><b>'+S.scores[i]+'/5</b></li>'}).join("")+'</ul>'+
+   '<div class="controls"><button class="btn big y" id="ag">Try 5 new questions ▶</button><button class="btn plain" id="we">Watch the worked examples</button></div></section>';
+  document.getElementById("ag").onclick=function(){go(startPractice)};
+  document.getElementById("we").onclick=function(){go(function(){worked(0)})};
+}
+
+window.__ib={mark:mark,models:models,BANK:BANK,WORKED:WORKED,makeComp:makeComp};
+startScreen();
+})();
+</script>
+</body>
+</html>
