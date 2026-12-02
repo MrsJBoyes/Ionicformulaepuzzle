@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mystery Substance Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap">
+<style>
+/* Layout: a lab bench. Left = what you see in the tube or flame; right = your results notebook and your answer. */
+:root{
+  --bg:#eef4f6; --panel:#ffffff; --ink:#14232c; --muted:#4f6470; --line:#c6d4db;
+  --band:#0c5c66; --band-ink:#ffffff;
+  --accent:#0c7c89; --accent-ink:#ffffff;
+  --hi:#e8448a;
+  --stage:#f7fbfc; --glass:#6d8794;
+  --pos:#3f73d1; --pos-bg:#dce7fb;
+  --neg:#e06d22; --neg-bg:#fde4d1;
+  --good:#1e8a4c; --good-bg:#dcf3e4; --bad:#b3261e; --bad-bg:#fbe0dd;
+  --t-flame:#f05a12; --t-naoh:#6c44e0; --t-acid:#079b8f; --t-ag:#3f6497; --t-ba:#d42f7c;
+  --display:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;
+  --body:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e171b; --panel:#17232a; --ink:#e6eef1; --muted:#9db0ba; --line:#30434d;
+  --band:#0a4950; --band-ink:#ffffff;
+  --accent:#4cc3cf; --accent-ink:#06191c;
+  --hi:#ff6fab;
+  --stage:#203039; --glass:#9fb6c2;
+  --pos:#86a9ef; --pos-bg:#22324f;
+  --neg:#f29a5b; --neg-bg:#47301f;
+  --good:#5fd08e; --good-bg:#183a27; --bad:#ff8a80; --bad-bg:#45201d;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e171b; --panel:#17232a; --ink:#e6eef1; --muted:#9db0ba; --line:#30434d;
+  --band:#0a4950; --band-ink:#ffffff;
+  --accent:#4cc3cf; --accent-ink:#06191c;
+  --hi:#ff6fab;
+  --stage:#203039; --glass:#9fb6c2;
+  --pos:#86a9ef; --pos-bg:#22324f;
+  --neg:#f29a5b; --neg-bg:#47301f;
+  --good:#5fd08e; --good-bg:#183a27; --bad:#ff8a80; --bad-bg:#45201d;
+  color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+sub,sup{font-size:.68em;line-height:0}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+.band{background:var(--band);color:var(--band-ink)}
+.band-in{max-width:1180px;margin:0 auto;padding-block:20px 16px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:12px}
+h1{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:700}
+.flames{display:flex;gap:6px}
+.flames i{height:8px;flex:1;max-width:70px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:18px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:700;font-size:1.05rem;border:3px solid var(--line);background:var(--panel);color:var(--ink);padding:10px 20px;cursor:pointer;border-radius:10px}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:820px){.lab{grid-template-columns:1fr}}
+.kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.stage{background:var(--stage);border-radius:12px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;min-height:250px}
+.stage svg{width:100%;max-width:220px;height:auto;display:block;color:var(--glass)}
+.obs{display:flex;flex-direction:column;gap:8px;min-width:0}
+.obs .what{font-size:.95rem;color:var(--muted)}
+.obs .see{font-size:1.45rem;font-weight:700;line-height:1.3}
+.obs .chip{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid var(--glass);vertical-align:-3px;margin-right:6px}
+@media (max-width:520px){.stage{grid-template-columns:1fr;justify-items:center;text-align:center}.stage svg{max-width:190px}}
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tbtn{font:inherit;font-weight:700;font-size:1.02rem;color:#fff;border:none;border-radius:12px;padding:14px 12px;cursor:pointer;text-align:left;line-height:1.2;box-shadow:0 4px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;gap:4px;transition:transform .1s}
+.tbtn small{font-weight:400;font-size:.8rem;opacity:.92}
+.tbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.tbtn.done{outline:3px solid var(--ink);outline-offset:2px}
+.tbtn[data-t="flame"]{background:var(--t-flame)}
+.tbtn[data-t="naoh"]{background:var(--t-naoh)}
+.tbtn[data-t="acid"]{background:var(--t-acid)}
+.tbtn[data-t="ag"]{background:var(--t-ag)}
+.tbtn[data-t="ba"]{background:var(--t-ba)}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.notes li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:.95rem}
+.notes li b{font-weight:700}
+.notes .tag{color:#fff;font-weight:700;border-radius:6px;padding:2px 8px;font-size:.85rem;align-self:start;justify-self:start}
+.notes .empty{display:block;color:var(--muted);background:transparent;padding:0}
+@media (max-width:520px){.notes li{grid-template-columns:1fr;gap:4px}}
+.pick{display:grid;gap:8px}
+.pick.cat{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pick.ani{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:560px){.pick.cat{grid-template-columns:repeat(2,minmax(0,1fr))}.pick.ani{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ion{font:inherit;border:3px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.3}
+.ion .s{font-size:1.3rem;font-weight:700}
+.ion .n{font-size:.78rem;color:var(--muted)}
+.pick.cat .ion[aria-pressed="true"]{border-color:var(--pos);background:var(--pos-bg)}
+.pick.ani .ion[aria-pressed="true"]{border-color:var(--neg);background:var(--neg-bg)}
+.ion:disabled{cursor:default}
+.ion.right{border-color:var(--good)!important;background:var(--good-bg)!important}
+.ion.wrong{border-color:var(--bad)!important;background:var(--bad-bg)!important}
+label.lbl{font-weight:700}
+.namebox{font:inherit;font-size:1.2rem;padding:10px 12px;border:3px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.namebox:focus{border-color:var(--accent);outline:none}
+.namebox.right{border-color:var(--good);background:var(--good-bg)}
+.namebox.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:700;font-size:1.05rem;padding:11px 20px;border:3px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;border-radius:10px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.step{background:#ffd43b;border-color:#e0b000;color:#1a1a1a}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.tab:focus-visible,.ion:focus-visible,.tbtn:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.msg{color:var(--bad);font-weight:700}
+.feedback{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.feedback.good{background:var(--good-bg);border-left:6px solid var(--good)}
+.feedback.bad{background:var(--bad-bg);border-left:6px solid var(--bad)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qhead h2{font-size:1.5rem}
+.score{font-variant-numeric:tabular-nums;font-weight:700;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:4px 14px}
+.progress{height:10px;background:var(--panel);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress div{height:100%;background:var(--hi);transition:width .3s}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.steptext{font-size:1.15rem;min-height:4.5em}
+.big{font-family:var(--display);font-weight:700;font-size:3.6rem;line-height:1}
+.formula{font-size:2rem;font-weight:700;border:4px solid var(--hi);border-radius:12px;padding:2px 18px;align-self:flex-start;line-height:1.6}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tick{color:var(--good);font-weight:700}.cross{color:var(--bad);font-weight:700}
+/* animations */
+.flick{transform-origin:100px 150px;animation:flick .18s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(1) scaleX(1)}to{transform:scaleY(1.05) scaleX(.97)}}
+.drop{animation:drop .9s ease-out both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+.bub{animation:bub 1.4s ease-in infinite}
+@keyframes bub{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.wisp{animation:wisp 2s ease-in-out infinite}
+@keyframes wisp{0%{opacity:0;transform:translateY(8px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.fadein{animation:fadein .4s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="band"><div class="band-in">
+  <h1>Mystery Substance Lab</h1>
+  <div class="flames" aria-hidden="true"><i style="background:#e8202a"></i><i style="background:#ffd000"></i><i style="background:#c58cf0"></i><i style="background:#ff5a1a"></i><i style="background:#14c4a8"></i></div>
+</div></div>
+
+<div class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-ex" aria-selected="true">Worked example</button>
+    <button class="tab" role="tab" id="tab-lab" aria-selected="false">Mystery lab (8 substances)</button>
+  </div>
+
+  <!-- WORKED EXAMPLE -->
+  <section id="view-ex">
+    <div class="lab">
+      <div class="col">
+        <div class="card">
+          <span class="kicker">Mystery substance</span>
+          <div class="stage" id="ex-stage"></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <p class="steptext" id="ex-text"></p>
+          <div class="row">
+            <button class="btn ghost" id="ex-back">Back</button>
+            <button class="btn step" id="ex-next">Next step</button>
+            <div class="dots" id="ex-dots"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Results notebook</h3>
+          <ul class="notes" id="ex-notes"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section id="view-lab" hidden>
+    <div id="lab-play" class="col">
+      <div class="qhead">
+        <h2 id="q-title">Mystery substance 1 of 8</h2>
+        <span class="score" id="q-score">Score 0 / 0</span>
+      </div>
+      <div class="progress"><div id="q-bar" style="width:0%"></div></div>
+      <div class="lab">
+        <div class="col">
+          <div class="card">
+            <span class="kicker">What you see</span>
+            <div class="stage" id="lab-stage"></div>
+          </div>
+          <div class="card">
+            <h3>Choose a test to run</h3>
+            <div class="bench" id="bench"></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <h3>Results notebook</h3>
+            <ul class="notes" id="lab-notes"></ul>
+          </div>
+          <div class="card">
+            <h3>Your answer</h3>
+            <span class="lbl">Positive ion</span>
+            <div class="pick cat" id="pick-cat"></div>
+            <span class="lbl">Negative ion</span>
+            <div class="pick ani" id="pick-ani"></div>
+            <label class="lbl" for="name-in">Name of the compound</label>
+            <input class="namebox" id="name-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. sodium sulfate">
+            <div class="row">
+              <button class="btn" id="check">Check answer</button>
+              <button class="btn step" id="next" hidden>Next substance</button>
+              <span class="msg" id="msg"></span>
+            </div>
+            <div id="fb" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="lab-end" class="card" hidden>
+      <h2>Lab report</h2>
+      <p class="big" id="end-score"></p>
+      <p id="end-msg"></p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Substance</th><th>Positive ion</th><th>Negative ion</th><th>Name</th></tr></thead>
+        <tbody id="end-rows"></tbody>
+      </table></div>
+      <div class="row"><button class="btn" id="again">Try a new set</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var N_Q = 8;
+
+/* ---------- ions ---------- */
+var CAT = {
+  Li:{html:"Li<sup>+</sup>",f:"Li",name:"lithium",q:1,flame:"red",naoh:"none",sol:null},
+  Na:{html:"Na<sup>+</sup>",f:"Na",name:"sodium",q:1,flame:"yellow",naoh:"none",sol:null},
+  K:{html:"K<sup>+</sup>",f:"K",name:"potassium",q:1,flame:"lilac",naoh:"none",sol:null},
+  Ca:{html:"Ca<sup>2+</sup>",f:"Ca",name:"calcium",q:2,flame:"orangered",naoh:"none",sol:null},
+  Cu:{html:"Cu<sup>2+</sup>",f:"Cu",name:"copper(II)",q:2,flame:"bluegreen",naoh:"blue",sol:"blue"},
+  Fe2:{html:"Fe<sup>2+</sup>",f:"Fe",name:"iron(II)",q:2,flame:"none",naoh:"green",sol:"palegreen"},
+  Fe3:{html:"Fe<sup>3+</sup>",f:"Fe",name:"iron(III)",q:3,flame:"none",naoh:"brown",sol:"yellowbrown"},
+  NH4:{html:"NH<sub>4</sub><sup>+</sup>",f:"NH<sub>4</sub>",poly:true,name:"ammonium",q:1,flame:"none",naoh:"ammonia",sol:null}
+};
+var CAT_ORDER = ["Li","Na","K","Ca","Cu","Fe2","Fe3","NH4"];
+var ANI = {
+  Cl:{html:"Cl<sup>−</sup>",f:"Cl",name:"chloride",q:1},
+  Br:{html:"Br<sup>−</sup>",f:"Br",name:"bromide",q:1},
+  I:{html:"I<sup>−</sup>",f:"I",name:"iodide",q:1},
+  SO4:{html:"SO<sub>4</sub><sup>2−</sup>",f:"SO<sub>4</sub>",poly:true,name:"sulfate",q:2},
+  CO3:{html:"CO<sub>3</sub><sup>2−</sup>",f:"CO<sub>3</sub>",poly:true,name:"carbonate",q:2}
+};
+var ANI_ORDER = ["Cl","Br","I","SO4","CO3"];
+
+/* 32 real, soluble compounds */
+var BANK = [];
+["Li","Na","K","NH4"].forEach(function(c){ ["Cl","Br","I","SO4","CO3"].forEach(function(a){ BANK.push([c,a]); }); });
+["Ca"].forEach(function(c){ ["Cl","Br","I"].forEach(function(a){ BANK.push([c,a]); }); });
+["Cu","Fe2","Fe3"].forEach(function(c){ ["Cl","Br","SO4"].forEach(function(a){ BANK.push([c,a]); }); });
+
+/* ---------- colours ---------- */
+var FLAME = {red:["#e8202a","Red flame"],yellow:["#ffd000","Yellow flame"],lilac:["#c58cf0","Lilac flame"],orangered:["#ff5a1a","Orange-red flame"],bluegreen:["#14c4a8","Blue-green flame"],none:[null,"No clear flame colour. The flame stays blue."]};
+var SOL = {blue:["#3d8fe0","Blue solution"],palegreen:["#b6dc9c","Pale green solution"],yellowbrown:["#e0a23a","Yellow-brown solution"]};
+var CLEAR = "#d9eef6";
+var PPT = {white:"#ffffff",cream:"#f1dfa8",yellow:"#f3d421",blue:"#2f6fd6",green:"#5a9a38",brown:"#9a4a1c"};
+
+/* ---------- tests ---------- */
+var TESTS = [
+  {id:"flame",label:"Flame test",named:"flame test",short:"Wire loop in a Bunsen flame",how:"Dip a clean wire loop in the sample and hold it in a blue Bunsen flame."},
+  {id:"naoh",label:"Sodium hydroxide",named:"sodium hydroxide test",short:"Then warm, with damp red litmus",how:"Add sodium hydroxide solution. Warm gently and hold damp red litmus paper at the mouth of the tube."},
+  {id:"acid",label:"Acid and limewater",named:"acid and limewater test",short:"Dilute hydrochloric acid",how:"Add dilute hydrochloric acid. Bubble any gas through limewater."},
+  {id:"ag",label:"Silver nitrate",named:"silver nitrate test",short:"After dilute nitric acid",how:"Add dilute nitric acid, then silver nitrate solution."},
+  {id:"ba",label:"Barium chloride",named:"barium chloride test",short:"After dilute hydrochloric acid",how:"Add dilute hydrochloric acid, then barium chloride solution."}
+];
+var TEST = {}; TESTS.forEach(function(t){ TEST[t.id]=t; });
+
+function liquid(c){ var s = CAT[c].sol; return s ? SOL[s][0] : CLEAR; }
+function sampleText(c){ var s = CAT[c].sol; return s ? SOL[s][1] : "Colourless solution"; }
+
+/* result of running a test: text + picture */
+function result(t, c, a){
+  var C = CAT[c];
+  if(t==="flame"){
+    var f = FLAME[C.flame];
+    return {text:f[1], chip:f[0], pic:{kind:"flame",col:f[0]}};
+  }
+  var pic = {kind:"tube",liq:liquid(c)};
+  var text, chip=null;
+  if(t==="naoh"){
+    pic.litmus = "red";
+    if(C.naoh==="blue"||C.naoh==="green"||C.naoh==="brown"){
+      text = {blue:"Blue",green:"Green",brown:"Brown"}[C.naoh]+" precipitate";
+      pic.ppt = PPT[C.naoh]; chip = PPT[C.naoh];
+    } else if(C.naoh==="ammonia"){
+      text = "No precipitate. On warming, a gas turns damp red litmus paper blue.";
+      pic.litmus = "blue"; pic.gas = true; chip = "#3d6fe0";
+    } else {
+      text = "No precipitate. The litmus paper stays red.";
+    }
+  } else if(t==="acid"){
+    pic.lime = true;
+    if(a==="CO3"){ text = "Fizzes. The gas turns limewater milky."; pic.bubbles = true; pic.milky = true; chip = "#f4f4ee"; }
+    else { text = "No fizzing. The limewater stays clear."; }
+  } else if(t==="ag"){
+    if(a==="Cl"){ text="White precipitate"; pic.ppt=PPT.white; chip=PPT.white; }
+    else if(a==="Br"){ text="Cream precipitate"; pic.ppt=PPT.cream; chip=PPT.cream; }
+    else if(a==="I"){ text="Yellow precipitate"; pic.ppt=PPT.yellow; chip=PPT.yellow; }
+    else if(a==="CO3"){ text="Fizzes when the acid is added, then no precipitate."; pic.bubbles=true; }
+    else { text="No precipitate"; }
+  } else if(t==="ba"){
+    if(a==="SO4"){ text="White precipitate"; pic.ppt=PPT.white; chip=PPT.white; }
+    else if(a==="CO3"){ text="Fizzes when the acid is added, then no precipitate."; pic.bubbles=true; }
+    else { text="No precipitate"; }
+  }
+  return {text:text, chip:chip, pic:pic};
+}
+
+/* ---------- formula and name ---------- */
+function gcd(x,y){ return y ? gcd(y, x%y) : x; }
+function part(ion, n){ if(n===1) return ion.f; return ion.poly ? "("+ion.f+")<sub>"+n+"</sub>" : ion.f+"<sub>"+n+"</sub>"; }
+function formula(c,a){ var C=CAT[c], A=ANI[a], g=gcd(C.q,A.q); return part(C, A.q/g) + part(A, C.q/g); }
+function cname(c,a){ return CAT[c].name+" "+ANI[a].name; }
+function norm(s){
+  s = s.toLowerCase().replace(/sulph/g,"sulf").replace(/[\s().\-]/g,"");
+  s = s.replace(/(iron|copper)iii/,"$13").replace(/(iron|copper)ii/,"$12");
+  return s;
+}
+function nameOK(input, c, a){
+  var n = norm(input);
+  if(n === norm(cname(c,a))) return true;
+  if(c==="Cu" && n === norm("copper "+ANI[a].name)) return true;
+  return false;
+}
+
+/* ---------- pictures ---------- */
+var uid = 0;
+function rnd(seed){ var x = Math.sin(seed)*10000; return x - Math.floor(x); }
+function flameSVG(col){
+  var outer = col || "#8fb4ff", op = col ? .9 : .45;
+  return '<svg viewBox="0 0 200 230" role="img" aria-label="Bunsen flame">'+
+    '<g class="flick"><path d="M100 18 C128 62 136 104 120 150 L80 150 C64 104 72 62 100 18Z" fill="'+outer+'" opacity="'+op+'"/>'+
+    '<path d="M100 78 C111 104 113 128 109 150 L91 150 C87 128 89 104 100 78Z" fill="#3b6cff" opacity=".85"/></g>'+
+    '<rect x="88" y="150" width="24" height="56" fill="#8a919b"/>'+
+    '<rect x="83" y="180" width="34" height="10" fill="#5d636b"/>'+
+    '<rect x="58" y="204" width="84" height="12" rx="3" fill="#4a4f56"/>'+
+    '<line x1="196" y1="64" x2="124" y2="94" stroke="#9aa3ab" stroke-width="4" stroke-linecap="round"/>'+
+    '<circle cx="117" cy="97" r="7" fill="none" stroke="#9aa3ab" stroke-width="3"/></svg>';
+}
+function tubePath(x1,x2,top,bot){ var r=(x2-x1)/2; return "M"+x1+" "+top+" L"+x1+" "+bot+" A"+r+" "+r+" 0 0 0 "+x2+" "+bot+" L"+x2+" "+top; }
+function liqPath(x1,x2,lev,bot){ var r=(x2-x1)/2; return "M"+x1+" "+lev+" L"+x1+" "+bot+" A"+r+" "+r+" 0 0 0 "+x2+" "+bot+" L"+x2+" "+lev+" Z"; }
+function tubeSVG(p){
+  uid++;
+  var lime = !!p.lime;
+  var x1 = lime ? 40 : 78, x2 = x1 + 50, cx = (x1+x2)/2;
+  var s = '<svg viewBox="0 0 220 230" role="img" aria-label="Test tube">';
+  // liquid
+  s += '<path d="'+liqPath(x1+3,x2-3,100,186)+'" fill="'+p.liq+'" opacity=".85"/>';
+  // precipitate
+  if(p.ppt){
+    s += '<g class="drop"><path d="'+liqPath(x1+3,x2-3,150,186)+'" fill="'+p.ppt+'" opacity=".55"/>';
+    for(var i=0;i<34;i++){
+      var px = x1+9 + rnd(i*7.3+uid)*(x2-x1-18), py = 152 + rnd(i*3.1+uid*2)*44;
+      if(py>186){ var dx=Math.abs(px-cx); if(dx>Math.sqrt(Math.max(0,22*22-(py-186)*(py-186)))-4) py=186; }
+      s += '<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="'+(2.5+rnd(i+uid)*2.5).toFixed(1)+'" fill="'+p.ppt+'" stroke="rgba(0,0,0,.25)" stroke-width=".8"/>';
+    }
+    s += '</g>';
+  }
+  // bubbles
+  if(p.bubbles){
+    for(var b=0;b<7;b++){
+      var bx = x1+10 + rnd(b*5.7)*(x2-x1-20);
+      s += '<circle class="bub" style="animation-delay:'+(b*0.2).toFixed(1)+'s" cx="'+bx.toFixed(1)+'" cy="'+(170 - b*4)+'" r="'+(3+rnd(b)*2).toFixed(1)+'" fill="none" stroke="#ffffff" stroke-width="1.6"/>';
+    }
+  }
+  // glass
+  s += '<path d="'+tubePath(x1,x2,24,186)+'" fill="none" stroke="currentColor" stroke-width="3"/>';
+  s += '<line x1="'+(x1-5)+'" y1="24" x2="'+(x2+5)+'" y2="24" stroke="currentColor" stroke-width="3"/>';
+  // litmus
+  if(p.litmus){
+    var lc = p.litmus==="blue" ? "#3d6fe0" : "#e0465a";
+    if(p.gas){ for(var w=0;w<3;w++){ s += '<path class="wisp" style="animation-delay:'+(w*0.6)+'s" d="M'+(cx-12+w*12)+' 70 q6 -10 0 -20 q-6 -10 0 -20" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/>'; } }
+    s += '<rect x="'+(cx-7)+'" y="2" width="14" height="42" rx="2" fill="'+lc+'" stroke="rgba(0,0,0,.3)"/>';
+  }
+  // limewater
+  if(lime){
+    var l1=150, l2=190;
+    s += '<path d="M'+(cx)+' 30 L'+(cx)+' 10 L170 10 L170 176" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" opacity=".7"/>';
+    s += '<path d="M'+(cx-6)+' 30 L'+(cx+6)+' 30" stroke="currentColor" stroke-width="6"/>';
+    s += '<path d="'+liqPath(l1+3,l2-3,104,190)+'" fill="'+(p.milky ? "#f4f4ee" : CLEAR)+'" opacity="'+(p.milky ? ".95" : ".8")+'"/>';
+    if(p.bubbles){ for(var k=0;k<4;k++){ s += '<circle class="bub" style="animation-delay:'+(k*0.35)+'s" cx="170" cy="'+(172-k*3)+'" r="3" fill="none" stroke="#9aa3ab" stroke-width="1.4"/>'; } }
+    s += '<path d="'+tubePath(l1,l2,40,190)+'" fill="none" stroke="currentColor" stroke-width="3"/>';
+    s += '<text x="170" y="226" text-anchor="middle" font-size="13" fill="currentColor" font-family="inherit">limewater</text>';
+  }
+  s += '</svg>';
+  return s;
+}
+function picture(pic){ return pic.kind==="flame" ? flameSVG(pic.col) : tubeSVG(pic); }
+function renderStage(el, pic, what, see, chip){
+  el.innerHTML = '<div class="fadein">'+picture(pic)+'</div><div class="obs fadein"><span class="what">'+what+'</span><span class="see">'+(chip ? '<span class="chip" style="background:'+chip+'"></span>' : '')+see+'</span></div>';
+}
+function noteRow(tid, text, fresh){
+  return '<li'+(fresh?' class="fadein"':'')+'><span class="tag" style="background:var(--t-'+tid+')">'+TEST[tid].label+'</span><span>'+text+'</span></li>';
+}
+
+/* ---------- tabs ---------- */
+var tabEx = document.getElementById("tab-ex"), tabLab = document.getElementById("tab-lab");
+function show(which){
+  tabEx.setAttribute("aria-selected", which==="ex");
+  tabLab.setAttribute("aria-selected", which==="lab");
+  document.getElementById("view-ex").hidden = which!=="ex";
+  document.getElementById("view-lab").hidden = which!=="lab";
+}
+tabEx.onclick = function(){ show("ex"); };
+tabLab.onclick = function(){ show("lab"); };
+
+/* ---------- worked example: copper(II) chloride ---------- */
+var EX_C = "Cu", EX_A = "Cl";
+var EX = [
+  {t:null, say:"Here is a mystery substance. It is a <b>blue solution</b>. Blue often means copper(II) ions, but a colour is only a clue. We need tests to be sure."},
+  {t:"flame", say:"Start with the positive ion. A <b>flame test</b> gives a <b>blue-green flame</b>. This suggests copper(II) ions, Cu<sup>2+</sup>."},
+  {t:"naoh", say:"Check with <b>sodium hydroxide</b>. A <b>blue precipitate</b> forms. This confirms the positive ion is <b>copper(II), Cu<sup>2+</sup></b>."},
+  {t:"acid", say:"Now the negative ion. Add <b>dilute hydrochloric acid</b>. There is <b>no fizzing</b> and the limewater stays clear, so it is <b>not a carbonate</b>."},
+  {t:"ag", say:"Add <b>dilute nitric acid, then silver nitrate</b>. A <b>white precipitate</b> forms, so the negative ion is <b>chloride, Cl<sup>−</sup></b>. We use nitric acid here, not hydrochloric acid, because hydrochloric acid contains chloride ions."},
+  {t:"end", say:"Put it together: copper(II) ions and chloride ions make <b>copper(II) chloride</b>. We didn't need the barium chloride test, because we had already found the negative ion."}
+];
+var exStep = 0;
+function renderEx(){
+  var st = EX[exStep], stage = document.getElementById("ex-stage");
+  if(st.t===null){
+    renderStage(stage, {kind:"tube",liq:liquid(EX_C)}, "The sample", sampleText(EX_C), null);
+  } else if(st.t==="end"){
+    stage.innerHTML = '<div class="obs fadein" style="grid-column:1/-1;align-items:flex-start"><span class="what">The answer</span><span class="see">copper(II) chloride</span><span class="formula">'+formula(EX_C,EX_A)+'</span></div>';
+  } else {
+    var r = result(st.t, EX_C, EX_A);
+    renderStage(stage, r.pic, TEST[st.t].how, r.text, r.chip);
+  }
+  document.getElementById("ex-text").innerHTML = st.say;
+  var notes = "";
+  for(var i=1;i<=exStep && i<EX.length;i++){ if(EX[i].t && EX[i].t!=="end"){ var rr=result(EX[i].t,EX_C,EX_A); notes += noteRow(EX[i].t, rr.text); } }
+  document.getElementById("ex-notes").innerHTML = notes || '<li class="empty">No tests run yet.</li>';
+  document.getElementById("ex-back").disabled = exStep===0;
+  var nx = document.getElementById("ex-next");
+  nx.textContent = exStep===EX.length-1 ? "Try the mystery lab" : "Next step";
+  var d=""; for(var j=0;j<EX.length;j++) d += '<i class="'+(j<=exStep?"on":"")+'"></i>';
+  document.getElementById("ex-dots").innerHTML = d;
+}
+document.getElementById("ex-back").onclick = function(){ if(exStep>0){ exStep--; renderEx(); } };
+document.getElementById("ex-next").onclick = function(){ if(exStep<EX.length-1){ exStep++; renderEx(); } else { show("lab"); window.scrollTo(0,0); } };
+renderEx();
+
+/* ---------- practice ---------- */
+var S;
+function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function pickSet(){
+  var out=[], cc={}, ac={};
+  shuffle(BANK).forEach(function(p){
+    if(out.length>=N_Q) return;
+    if((cc[p[0]]||0)>=2 || (ac[p[1]]||0)>=3) return;
+    out.push(p); cc[p[0]]=(cc[p[0]]||0)+1; ac[p[1]]=(ac[p[1]]||0)+1;
+  });
+  return out;
+}
+function newGame(){
+  S = {set:pickSet(), i:0, score:0, log:[]};
+  document.getElementById("lab-play").hidden = false;
+  document.getElementById("lab-end").hidden = true;
+  newQ();
+}
+function newQ(){
+  var q = S.set[S.i];
+  S.q = {c:q[0], a:q[1], ran:{}, order:[], cat:null, ani:null, checked:false};
+  document.getElementById("q-title").textContent = "Mystery substance "+(S.i+1)+" of "+N_Q;
+  document.getElementById("q-bar").style.width = (S.i/N_Q*100)+"%";
+  renderScore();
+  renderStage(document.getElementById("lab-stage"), {kind:"tube",liq:liquid(q[0])}, "The sample", sampleText(q[0]), null);
+  renderBench(); renderNotes(); renderPicks();
+  var ni = document.getElementById("name-in"); ni.value=""; ni.disabled=false; ni.className="namebox";
+  document.getElementById("check").hidden=false;
+  document.getElementById("next").hidden=true;
+  document.getElementById("msg").textContent="";
+  var fb=document.getElementById("fb"); fb.hidden=true; fb.innerHTML="";
+}
+function renderScore(){ document.getElementById("q-score").textContent = "Score "+S.score+" / "+(S.i*3 + (S.q&&S.q.checked?3:0)); }
+function renderBench(){
+  var b = document.getElementById("bench"); b.innerHTML="";
+  TESTS.forEach(function(t){
+    var el = document.createElement("button");
+    el.className = "tbtn"+(S.q.ran[t.id]?" done":""); el.dataset.t = t.id;
+    el.innerHTML = t.label+'<small>'+t.short+'</small>';
+    el.onclick = function(){ runTest(t.id); };
+    b.appendChild(el);
+  });
+}
+function runTest(tid){
+  var q=S.q, r=result(tid,q.c,q.a);
+  if(!q.ran[tid]){ q.ran[tid]=r; q.order.push(tid); }
+  renderStage(document.getElementById("lab-stage"), r.pic, TEST[tid].how, r.text, r.chip);
+  renderBench(); renderNotes();
+}
+function renderNotes(){
+  var q=S.q, h="";
+  q.order.forEach(function(t,i){ h += noteRow(t, q.ran[t].text, i===q.order.length-1); });
+  document.getElementById("lab-notes").innerHTML = h || '<li class="empty">No tests run yet. Tap a test on the bench.</li>';
+}
+function ionBtn(html, name, pressed){
+  return '<span class="s">'+html+'</span><span class="n">'+name+'</span>';
+}
+function renderPicks(){
+  var q=S.q;
+  var pc=document.getElementById("pick-cat"); pc.innerHTML="";
+  CAT_ORDER.forEach(function(k){
+    var el=document.createElement("button"); el.className="ion"; el.setAttribute("aria-pressed", q.cat===k);
+    el.innerHTML=ionBtn(CAT[k].html, CAT[k].name); el.disabled=q.checked;
+    if(q.checked){ if(k===q.c) el.classList.add("right"); else if(k===q.cat) el.classList.add("wrong"); }
+    el.onclick=function(){ q.cat=k; renderPicks(); };
+    pc.appendChild(el);
+  });
+  var pa=document.getElementById("pick-ani"); pa.innerHTML="";
+  ANI_ORDER.forEach(function(k){
+    var el=document.createElement("button"); el.className="ion"; el.setAttribute("aria-pressed", q.ani===k);
+    el.innerHTML=ionBtn(ANI[k].html, ANI[k].name); el.disabled=q.checked;
+    if(q.checked){ if(k===q.a) el.classList.add("right"); else if(k===q.ani) el.classList.add("wrong"); }
+    el.onclick=function(){ q.ani=k; renderPicks(); };
+    pa.appendChild(el);
+  });
+}
+function catKey(q){
+  var c=q.c;
+  if(c==="Cu") return q.ran.flame ? "flame" : "naoh";
+  if(CAT[c].flame!=="none") return "flame";
+  return "naoh";
+}
+function aniKey(a){ return a==="CO3" ? "acid" : (a==="SO4" ? "ba" : "ag"); }
+function hint(tid, q, ionName, ionHtml){
+  var r = result(tid, q.c, q.a), lab = TEST[tid].named;
+  var obs = r.text.replace(/\.$/,"");
+  if(q.ran[tid]) return "Look again at the "+lab+". “"+obs+"” means "+ionName+" ions, "+ionHtml+".";
+  return "You didn't run the "+lab+". It shows “"+obs+"”, which means "+ionName+" ions, "+ionHtml+".";
+}
+document.getElementById("check").onclick = check;
+document.getElementById("name-in").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); if(!S.q.checked) check(); else nextQ(); } });
+function check(){
+  var q=S.q, name=document.getElementById("name-in").value.trim(), msg=document.getElementById("msg");
+  if(!q.cat || !q.ani || !name){ msg.textContent="Choose a positive ion, a negative ion and type the name."; return; }
+  msg.textContent="";
+  q.checked=true;
+  var okC=q.cat===q.c, okA=q.ani===q.a, okN=nameOK(name,q.c,q.a);
+  var pts=(okC?1:0)+(okA?1:0)+(okN?1:0);
+  S.score+=pts;
+  S.log.push({c:q.c,a:q.a,okC:okC,okA:okA,okN:okN});
+  renderPicks();
+  var ni=document.getElementById("name-in"); ni.disabled=true; ni.className="namebox "+(okN?"right":"wrong");
+  var lines=[];
+  if(!okC) lines.push(hint(catKey(q), q, CAT[q.c].name, CAT[q.c].html));
+  if(!okA) lines.push(hint(aniKey(q.a), q, ANI[q.a].name, ANI[q.a].html));
+  if(!okN) lines.push("The name is <b>"+cname(q.c,q.a)+"</b>.");
+  var fb=document.getElementById("fb"); fb.hidden=false;
+  var head = pts===3 ? "Spot on! 3 out of 3." : pts+" out of 3.";
+  fb.className="feedback "+(pts===3?"good":"bad");
+  fb.innerHTML='<b>'+head+'</b>'+lines.map(function(l){return "<span>"+l+"</span>";}).join("")+
+    '<span>The substance was <b>'+cname(q.c,q.a)+'</b>, '+formula(q.c,q.a)+'.</span>';
+  document.getElementById("check").hidden=true;
+  var nx=document.getElementById("next"); nx.hidden=false;
+  nx.textContent = S.i===N_Q-1 ? "See my lab report" : "Next substance";
+  renderScore();
+}
+document.getElementById("next").onclick = nextQ;
+function nextQ(){
+  S.i++;
+  if(S.i>=N_Q){ endGame(); return; }
+  newQ();
+  document.getElementById("lab-play").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function endGame(){
+  document.getElementById("lab-play").hidden=true;
+  var end=document.getElementById("lab-end"); end.hidden=false;
+  var max=N_Q*3;
+  document.getElementById("end-score").textContent = S.score+" / "+max;
+  var pc=S.score/max;
+  document.getElementById("end-msg").textContent = pc>=0.9 ? "Brilliant analytical chemistry!" : pc>=0.7 ? "Great work. Check the ones you missed below." : pc>=0.5 ? "Good effort. Look back at the worked example, then try a new set." : "Keep practising. Go through the worked example again, then try a new set.";
+  function tk(b){ return b ? '<span class="tick">✓</span>' : '<span class="cross">✗</span>'; }
+  document.getElementById("end-rows").innerHTML = S.log.map(function(r){
+    return "<tr><td>"+cname(r.c,r.a)+" ("+formula(r.c,r.a)+")</td><td>"+tk(r.okC)+" "+CAT[r.c].html+"</td><td>"+tk(r.okA)+" "+ANI[r.a].html+"</td><td>"+tk(r.okN)+"</td></tr>";
+  }).join("");
+  end.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("again").onclick = function(){ newGame(); window.scrollTo(0,0); };
+newGame();
+})();
+</script>
+</body>
+</html>
