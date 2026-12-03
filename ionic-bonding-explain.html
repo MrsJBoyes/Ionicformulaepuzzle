@@ -37,7 +37,7 @@
   color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--sky1)}
-body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font);font-size:18px;line-height:1.45;color:var(--ink);
+body,.page{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font);font-size:18px;line-height:1.45;color:var(--ink);
   background:radial-gradient(circle at 10% 6%,rgba(255,255,255,.16) 0 90px,transparent 91px),
              radial-gradient(circle at 94% 28%,rgba(255,255,255,.10) 0 150px,transparent 151px),
              radial-gradient(circle at 28% 96%,rgba(255,255,255,.09) 0 120px,transparent 121px),
@@ -49,8 +49,8 @@ p{margin:0}
 sub,sup{font-size:.68em;line-height:0}
 button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:clamp(1.9rem,4.4vw,3rem);color:#fff;letter-spacing:.4px;text-shadow:0 4px 0 rgba(0,0,0,.22)}
-h1 .hi{color:var(--yel);display:inline-block;transform:rotate(-3deg)}
+h1{font-size:clamp(1.9rem,4.4vw,3rem);color:#0f766e;letter-spacing:.4px;background:#fff;padding:6px 20px 8px;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+h1 .hi{color:#db2777;display:inline-block;transform:rotate(-3deg)}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
 .dots span{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.55)}
 .dots span.w{border-radius:4px}
@@ -144,6 +144,7 @@ textarea[readonly]{background:transparent;border-color:transparent;padding-left:
 </style>
 </head>
 <body>
+<div class="page">
 <div class="wrap">
   <header class="top">
     <h1>Explaining <span class="hi">ionic</span> bonding</h1>
@@ -613,5 +614,6 @@ window.__ib={mark:mark,models:models,BANK:BANK,WORKED:WORKED,makeComp:makeComp};
 startScreen();
 })();
 </script>
+</div>
 </body>
 </html>

@@ -34,7 +34,7 @@
   color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--sky1)}
-body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font);font-size:18px;line-height:1.5;color:var(--ink);
+body,.page{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font);font-size:18px;line-height:1.5;color:var(--ink);
   background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.18) 0 90px,transparent 91px),
              radial-gradient(circle at 92% 30%,rgba(255,255,255,.12) 0 140px,transparent 141px),
              radial-gradient(circle at 30% 95%,rgba(255,255,255,.10) 0 120px,transparent 121px),
@@ -48,8 +48,8 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font-size:clamp(2rem,4.6vw,3.1rem);color:#fff;letter-spacing:.5px;text-shadow:0 4px 0 rgba(0,0,0,.22)}
-h1 .j{color:var(--yel);display:inline-block;transform:rotate(-3deg)}
+h1{font-size:clamp(2rem,4.6vw,3.1rem);color:#6d28d9;letter-spacing:.5px;background:#fff;padding:6px 20px 8px;border-radius:20px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+h1 .j{color:#e11d48;display:inline-block;transform:rotate(-3deg)}
 .mute{width:54px;height:54px;flex:none;border-radius:50%;border:none;background:rgba(255,255,255,.95);font-size:1.5rem;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2);display:grid;place-items:center;color:#1e1537}
 .mute:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
 
@@ -178,6 +178,7 @@ th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut
 </style>
 </head>
 <body>
+<div class="page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="gpos" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
@@ -741,5 +742,6 @@ window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() =
 
 renderStart();
 </script>
+</div>
 </body>
 </html>

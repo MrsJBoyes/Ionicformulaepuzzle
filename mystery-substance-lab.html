@@ -44,13 +44,13 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+body,.page{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
 sub,sup{font-size:.68em;line-height:0}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;text-wrap:balance}
 p{margin:0}
 .band{background:var(--band);color:var(--band-ink)}
 .band-in{max-width:1180px;margin:0 auto;padding-block:20px 16px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:12px}
-h1{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:700}
+h1{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:700;color:#ffd000}
 .flames{display:flex;gap:6px}
 .flames i{height:8px;flex:1;max-width:70px}
 .wrap{max-width:1180px;margin:0 auto;padding-block:18px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:16px}
@@ -143,6 +143,7 @@ th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
 </style>
 </head>
 <body>
+<div class="page">
 
 <div class="band"><div class="band-in">
   <h1>Mystery Substance Lab</h1>
@@ -598,5 +599,6 @@ document.getElementById("again").onclick = function(){ newGame(); window.scrollT
 newGame();
 })();
 </script>
+</div>
 </body>
 </html>
