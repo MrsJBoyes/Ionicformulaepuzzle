@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box}
 html{background:var(--sky1)}
-body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font);font-size:18px;line-height:1.45;color:var(--ink);
+body,.page{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--font);font-size:18px;line-height:1.45;color:var(--ink);
   background:radial-gradient(circle at 85% 10%,rgba(250,204,21,.25),transparent 40%),
              linear-gradient(135deg,var(--sky1) 0%,var(--sky2) 60%,var(--sky3) 100%);background-attachment:fixed}
 h1,h2,h3{margin:0;line-height:1.12;font-weight:700;text-wrap:balance}
@@ -146,6 +146,7 @@ textarea{font:inherit;font-size:1.02rem;border:3px solid var(--line);border-radi
 </style>
 </head>
 <body>
+<div class="page">
 <div class="wrap">
   <div class="top">
     <h1><svg class="glass" viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#e0f2fe" stroke="#facc15" stroke-width="5"/><path d="M24 24 L36 36" stroke="#facc15" stroke-width="7" stroke-linecap="round"/></svg>Structure Detective</h1>
@@ -506,5 +507,6 @@ $('overlay').addEventListener('click',e=>{if(e.target.id==="overlay")$('overlay'
 document.addEventListener('keydown',e=>{if(e.key==="Escape")$('overlay').hidden=true});
 })();
 </script>
+</div>
 </body>
 </html>
